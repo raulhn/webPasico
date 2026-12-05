@@ -35,6 +35,7 @@ const servletEvaluacion = require("./servlets/servlet_evaluacion.js");
 const servletEvaluacionMatricula = require("./servlets/servlet_evaluacion_matricula.js");
 const servletAgendaEvento = require("./servlets/servlet_agenda_evento.js");
 const servletGrupos = require("./servlets/servlet_grupos.js");
+const servletReservasAuditorio = require("./servlets/servlet_reservas_auditorio.js");
 
 // Tablon Anuncios //
 const servletTablonAnuncios = require("./servlets/servlet_tablon_anuncios.js");
@@ -234,6 +235,15 @@ app.get(
   "/descargar_solicitud_impresion_archivo/:nid_solicitud_impresion_archivo",
   servletSolicitudesImpresion.descargarSolicitudImpresionArchivo,
 );
+
+// Reservas públicas del auditorio //
+app.get("/obtener_eventos_auditorio", servletReservasAuditorio.obtenerEventos);
+app.get(
+  "/obtener_evento_auditorio/:id_evento",
+  servletReservasAuditorio.obtenerEvento,
+);
+app.post("/registrar_reserva_auditorio", servletReservasAuditorio.registrarReserva);
+app.get("/consultar_reserva_auditorio/:id_reserva", servletReservasAuditorio.consultarReserva);
 ///////////////////////////////////////////////
 // Peticiones que requieren inicio de sesión //
 ///////////////////////////////////////////////
@@ -301,6 +311,29 @@ app.get(
 app.post("/eliminar_usuario", servletUsuario.eliminarUsuario);
 
 app.post("/eliminar_evento_concierto", servletEventoConcierto.eliminar_evento);
+
+// Reservas administrativas del auditorio //
+app.post("/registrar_evento_auditorio", servletReservasAuditorio.registrarEvento);
+app.get(
+  "/obtener_todos_eventos_auditorio",
+  servletReservasAuditorio.obtenerTodosLosEventos,
+);
+app.get(
+  "/obtener_reservas_auditorio/:id_evento",
+  servletReservasAuditorio.obtenerReservas,
+);
+app.post(
+  "/confirmar_reserva_auditorio",
+  servletReservasAuditorio.confirmarReserva,
+);
+app.post(
+  "/cancelar_reserva_auditorio",
+  servletReservasAuditorio.cancelarReserva,
+);
+app.post(
+  "/validar_entrada_auditorio",
+  servletReservasAuditorio.validarEntrada,
+);
 
 // Tipo evento musico //
 app.post(

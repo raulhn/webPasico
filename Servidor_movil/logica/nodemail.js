@@ -26,7 +26,7 @@ oauth2Client.setCredentials({
  * Send Email
  */
 
-async function enviarEmail(to, subject, html) {
+async function enviarEmail(to, subject, html, adjuntos = []) {
   console.log(SENDER_EMAIL_ADDRESS);
   const accessToken = await oauth2Client.getAccessToken();
 
@@ -51,6 +51,7 @@ async function enviarEmail(to, subject, html) {
         to: to,
         subject: subject,
         html: html,
+        attachments: adjuntos,
       },
       (error, info) => {
         if (error) {

@@ -17,6 +17,8 @@ export class BloqueButacasComponent implements OnInit {
   @Input() reverse: number = 0;
   @Input() tamIconos: number = 15;
   @Input() tamGap: number = 5;
+  @Input() tipo: string = '';
+  @Input() lado: 'IZQ' | 'DER' = 'IZQ';
 
   arrayFilas: number[] = [];
   arrayButacas: number[] = [];
@@ -25,15 +27,20 @@ export class BloqueButacasComponent implements OnInit {
   margenIzquierdo: number = 0;
   margenDerecho: number = 0;
 
+  // Numeración desde el pasillo hacia fuera: impares a la izquierda, pares a la derecha
+  numeroAsiento(fila: number, posicion: number): number {
+    const pasilloAlFinal = (this.lado === 'IZQ') === (this.reverse === 0);
+    const desdePasillo = pasilloAlFinal ? this.butacas - posicion + 1 : posicion;
+    return fila * 100 + 2 * desdePasillo - (this.lado === 'IZQ' ? 1 : 0);
+  }
+
   clickButaca(data: any) {
-    console.log(data);
     if (data.seleccionado) {
       this.butacasSeleccionadas.push(data.asiento);
     } else {
       const index = this.butacasSeleccionadas.indexOf(data.asiento);
       this.butacasSeleccionadas.splice(index, 1);
     }
-    console.log(this.butacasSeleccionadas);
   }
 
   ngOnInit(): void {
@@ -42,13 +49,8 @@ export class BloqueButacasComponent implements OnInit {
     this.margenDerecho =
       (this.tamIconos + this.tamGap) * this.desplazamientoDerecho;
 
-    console.log('desplazamientoIzquierdo', this.desplazamientoIzquierdo);
-    console.log('desplazamientoDerecho', this.desplazamientoDerecho);
-    console.log('margenDerecho', this.margenDerecho);
-    console.log('margenIzquierdo', this.margenIzquierdo);
     for (let i = 0; i < this.filas; i++) {
       this.arrayFilas[i] = this.filas - i + (this.indice - 1);
-      console.log(this.filas - i + (this.indice - 1));
     }
     for (let j = 0; j < this.butacas; j++) {
       this.arrayButacas[j] = j + 1;

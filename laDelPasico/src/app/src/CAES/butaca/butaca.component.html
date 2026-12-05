@@ -1,6 +1,12 @@
-<div (click)="click()">
+<div
+  (click)="click()"
+  role="button"
+  [attr.aria-pressed]="seleccionado"
+  [attr.aria-disabled]="ocupada"
+  [attr.aria-label]="'Fila ' + fila + ', butaca ' + butaca"
+>
   <fa-icon
-    [ngClass]="seleccionado ? 'seleccionado' : 'no-seleccionado'"
+    [ngClass]="ocupada ? 'ocupada' : seleccionado ? 'seleccionado' : 'no-seleccionado'"
     [style.font-size.px]="tamIcono"
     [fixedWidth]="true"
     [icon]="faCouch"

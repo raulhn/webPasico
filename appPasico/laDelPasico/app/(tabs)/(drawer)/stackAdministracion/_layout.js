@@ -21,6 +21,14 @@ export default function StackAdministracion() {
         })}
       />
       <Stack.Screen
+        name="pantallaValidarEntradas"
+        options={() => ({
+          headerShown: true,
+          title: "Validar entradas",
+          header: (props) => <CustomHeaderInicio {...props} />,
+        })}
+      />
+      <Stack.Screen
         name="[nidListaPersona]"
         options={({ route }) => ({
           title: "Ficha",

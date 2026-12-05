@@ -5,3 +5,8 @@
 .no-seleccionado {
   color: black;
 }
+
+.ocupada {
+  color: lightgray;
+  cursor: not-allowed;
+}

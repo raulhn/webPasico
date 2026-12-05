@@ -42,6 +42,10 @@
       "expo-screen-orientation",
       "expo-notifications",
       [
+        "expo-camera",
+        { "cameraPermission": "Se necesita la cámara para leer los códigos QR de las entradas." }
+      ],
+      [
         {
           "icon": "./assets/logo.png",
           "color": "#ffffff"

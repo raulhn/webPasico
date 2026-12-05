@@ -1,0 +1,31 @@
+<div class="container my-4">
+  <a routerLink="/eventos">&laquo; Eventos</a>
+  <h2>Consultar reserva</h2>
+  <form #formulario="ngForm" (ngSubmit)="consultar()">
+    <div class="mb-2">
+      <label class="form-label" for="idReserva">Nº de reserva</label>
+      <input id="idReserva" class="form-control" name="idReserva" [(ngModel)]="idReserva" required />
+    </div>
+    <div class="mb-3">
+      <label class="form-label" for="email">Correo electrónico</label>
+      <input id="email" type="email" class="form-control" name="email" [(ngModel)]="email" required />
+    </div>
+    <button type="submit" class="btn btn-primary" [disabled]="formulario.invalid">Consultar</button>
+  </form>
+
+  @if (reserva) {
+    <div class="card mt-4">
+      <div class="card-body">
+        <h5>{{ reserva.evento }}</h5>
+        <p>{{ reserva.fecha | date: 'dd/MM/yyyy HH:mm' }}</p>
+        <p>Estado: <strong>{{ reserva.estado }}</strong></p>
+        <p>
+          Asientos:
+          @for (a of reserva.asientos; track a.tipo + a.num_asiento) {
+            <span class="badge bg-secondary me-1">{{ a.tipo }} {{ a.num_asiento }}</span>
+          }
+        </p>
+      </div>
+    </div>
+  }
+</div>

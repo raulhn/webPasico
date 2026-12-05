@@ -11,6 +11,9 @@ import { ListaOrdenadaComponent } from './src/lista-ordenada/lista-ordenada.comp
 import { FormularioEliminaUsuario } from './src/formulario-elimina-usuario/formulario-elimina-usuario';
 import { PatioButacasComponent } from './src/CAES/patio-butacas/patio-butacas.component';
 import { PlateaComponent } from './src/CAES/platea/platea.component';
+import { EventosComponent } from './src/eventos/eventos.component';
+import { ReservasComponent } from './src/reservas/reservas.component';
+import { ConsultaReservaComponent } from './src/consulta-reserva/consulta-reserva.component';
 
 const routes: Routes = [
   {
@@ -45,6 +48,9 @@ const routes: Routes = [
     path: 'solicitud_elimina_usuario',
     component: FormularioEliminaUsuario,
   },
+  { path: 'eventos', component: EventosComponent },
+  { path: 'reservas/:idEvento', component: ReservasComponent },
+  { path: 'consulta_reserva', component: ConsultaReservaComponent },
   { path: 'patio_butacas', component: PatioButacasComponent },
   { path: 'platea', component: PlateaComponent },
 ];

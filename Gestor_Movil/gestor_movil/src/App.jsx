@@ -3,13 +3,17 @@ import { useNavigate } from "react-router";
 import { MdChromeReaderMode } from "react-icons/md";
 import { MdFactCheck } from "react-icons/md";
 import { MdGroups } from "react-icons/md";
+import { MdEventSeat } from "react-icons/md";
 import { MdEventNote } from "react-icons/md";
 import { EnlaceDiv } from "./componentes/ComponentesUI/ComponentesUI";
 import * as Constantes from "./config/Constantes";
 import Cabecera from "./componentes/Cabecera/Cabecera";
+import { useContext } from "react";
+import { UsuarioContext } from "./contexto/UsuarioContext";
 
 function App() {
   const navigate = useNavigate();
+  const { comprobarRoles } = useContext(UsuarioContext);
 
   return (
     <>
@@ -82,6 +86,24 @@ function App() {
             </div>
           )}
         />
+        {comprobarRoles(["ADMINISTRADOR"]) && (
+          <EnlaceDiv
+            onClick={() => navigate(Constantes.URL_SUBPATH + `/eventos_auditorio`)}
+            contenido={() => (
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexDirection: "column",
+                  width: "80px",
+                }}
+              >
+                <MdEventSeat size={40} />
+                <span>Auditorio</span>
+              </div>
+            )}
+          />
+        )}
       </div>
     </>
   );

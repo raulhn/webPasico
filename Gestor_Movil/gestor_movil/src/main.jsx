@@ -22,6 +22,9 @@ import DetalleGrupo from "./componentes/Escuela/Grupos/DetalleGrupo.jsx";
 import Asistencias from "./componentes/Escuela/Asistencias/Asistencias.jsx";
 import AsistenciaAsignatura from "./componentes/Escuela/AsistenciasAsignatura/AsistenciaAsignatura.jsx";
 import ConfiguracionImpresion from "./componentes/Banda/ConfiguracionImpresion/ConfiguracionImpresion.jsx";
+import Eventos from "./componentes/Auditorio/Eventos/Eventos.jsx";
+import RegistrarEvento from "./componentes/Auditorio/RegistrarEvento/RegistrarEvento.jsx";
+import ReservasAuditorio from "./componentes/Auditorio/Reservas/Reservas.jsx";
 
 import { URL_SUBPATH } from "./config/Constantes";
 import Agenda from "./componentes/ComponenteCalendario/Agenda/Agenda.jsx";
@@ -97,6 +100,18 @@ createRoot(document.getElementById("root")).render(
           element={<DetalleGrupo />}
         />
 
+        <Route
+          path={URL_SUBPATH + "/eventos_auditorio"}
+          element={<Eventos />}
+        />
+        <Route
+          path={URL_SUBPATH + "/registrar_evento"}
+          element={<RegistrarEvento />}
+        />
+        <Route
+          path={URL_SUBPATH + "/reservas_auditorio/:idEvento"}
+          element={<ReservasAuditorio />}
+        />
         <Route
           path={URL_SUBPATH + "/asistenciasAsignatura"}
           element={<AsistenciaAsignatura />}

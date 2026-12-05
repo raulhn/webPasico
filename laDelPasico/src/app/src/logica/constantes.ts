@@ -4,6 +4,7 @@ export namespace Constantes {
     /** Producción **/
     public static readonly URL_BACKED = 'https://ladelpasico.es/api';
     public static readonly URL_FRONTED = 'https://ladelpasico.es';
+    public static readonly URL_BACKED_MOVIL = 'https://ladelpasico.es/api_movil';
 
     /** Prueba **/
 

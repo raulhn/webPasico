@@ -10,6 +10,8 @@
         <app-butaca
           [fila]="fila"
           [butaca]="butaca"
+          [tipo]="tipo"
+          [numAsiento]="numeroAsiento(fila, butaca)"
           [tamIcono]="tamGap + tamIconos"
           (clickButaca)="clickButaca($event)"
         ></app-butaca>
