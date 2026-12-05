@@ -1,12 +1,10 @@
 import { Component, OnInit } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { RouterLink } from '@angular/router';
 import { EventosService } from '../../servicios/eventos.service';
 
 @Component({
   selector: 'app-eventos',
-  imports: [CommonModule, RouterLink],
   templateUrl: './eventos.component.html',
+  standalone: false,
 })
 export class EventosComponent implements OnInit {
   eventos: any[] = [];

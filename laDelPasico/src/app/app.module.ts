@@ -56,6 +56,7 @@ import { NgxCaptchaModule } from 'ngx-captcha';
 import { EditarComponenteCardComponent } from './src/editar_componente/editar-componente-card/editar-componente-card.component';
 
 import { AppDataTableComponent } from './src/componentes-UI/app-datatable/appdatatable.component';
+import { EventosComponent } from './src/eventos/eventos.component';
 
 @NgModule({
   declarations: [
@@ -95,6 +96,7 @@ import { AppDataTableComponent } from './src/componentes-UI/app-datatable/appdat
     ComponenteCardComponent,
     EditarComponenteCardComponent,
     AppDataTableComponent,
+    EventosComponent,
   ],
   bootstrap: [AppComponent],
   imports: [
