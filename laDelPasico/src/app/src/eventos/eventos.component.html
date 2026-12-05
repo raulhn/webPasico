@@ -1,3 +1,4 @@
+<app-componente-menu></app-componente-menu>
 <div class="container my-4">
   <h2>Eventos del auditorio</h2>
   @if (cargando) {
@@ -14,11 +15,13 @@
           [routerLink]="['/reservas', evento.id_evento]"
         >
           <strong>{{ evento.nombre }}</strong>
-          <div>{{ evento.fecha | date: 'dd/MM/yyyy HH:mm' }}</div>
+          <div>{{ evento.fecha | date: "dd/MM/yyyy HH:mm" }}</div>
           <small>Asientos reservados: {{ evento.asientos_reservados }}</small>
         </a>
       }
     </div>
   }
-  <p class="mt-3"><a routerLink="/consulta_reserva">Consultar una reserva</a></p>
+  <p class="mt-3">
+    <a routerLink="/consulta_reserva">Consultar una reserva</a>
+  </p>
 </div>
