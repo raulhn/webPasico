@@ -8,18 +8,6 @@ export default function PantallaListadoPersonas() {
   const { esRol } = useRol();
   return (
     <View style={{ flex: 1 }}>
-      {esRol(["ADMINISTRADOR"]) && (
-        <Boton
-          onPress={() =>
-            router.push(
-              "/(tabs)/(drawer)/stackAdministracion/pantallaValidarEntradas"
-            )
-          }
-          nombre="Validar entradas (QR)"
-          color="#007BFF"
-          colorTexto="#FFF"
-        />
-      )}
       <ListadoPersonas />
     </View>
   );

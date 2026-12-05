@@ -45,6 +45,15 @@ export default function DrawerLayout() {
             : { display: "none" },
         }}
       />
+      <Drawer.Screen
+        name="stackValidaEntrada/pantallaValidarEntradas"
+        options={{
+          title: "Validar entradas (QR)",
+          drawerLabel: "Validar entradas (QR)",
+          headerShown: true,
+          drawerItemStyle: esRol(["ADMINISTRADOR"]) ? {} : { display: "none" },
+        }}
+      />
     </Drawer>
   );
 }
