@@ -433,7 +433,7 @@ export function DataTable({ cabeceras, datos, accion = (e) => {} }) {
                       style={
                         indexCelda === 0
                           ? { display: "none" }
-                          : { padding: "10px" }
+                          : { padding: "10px", textAlign: "center" }
                       }
                     >
                       {celda}

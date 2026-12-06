@@ -11,6 +11,13 @@ import {
 import { UsuarioContext } from "../../../contexto/UsuarioContext";
 import { useReservasAuditorio } from "../../../hooks/useReservasAuditorio";
 
+function removeAccents(text) {
+  return text
+    .toString()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .normalize();
+}
 export default function Reservas() {
   const { idEvento } = useParams();
   const { comprobarRoles } = useContext(UsuarioContext);
@@ -37,8 +44,8 @@ export default function Reservas() {
         .toLocaleLowerCase();
 
       return (
-        nombreReserva.includes(nombre) &&
-        reserva.email.toLocaleLowerCase().includes(email) &&
+        nombreReserva.includes(removeAccents(nombre)) &&
+        reserva.email.toLocaleLowerCase().includes(removeAccents(email)) &&
         (!filtroEstado || reserva.estado === filtroEstado)
       );
     });
@@ -109,14 +116,21 @@ export default function Reservas() {
             <p>No hay reservas que coincidan con los filtros.</p>
           )}
         {reservasFiltradas.map((r) => (
-          <div key={r.id_reserva} className="card" style={{ marginBottom: 10, padding: 10 }}>
+          <div
+            key={r.id_reserva}
+            className="card"
+            style={{ marginBottom: 10, padding: 10 }}
+          >
             <p>
               <strong>
-                #{r.id_reserva} {r.nombre} {r.primer_apellido} {r.segundo_apellido}
+                #{r.id_reserva} {r.nombre} {r.primer_apellido}{" "}
+                {r.segundo_apellido}
               </strong>{" "}
               - {r.estado}
             </p>
-            <p>{r.email} {r.telefono}</p>
+            <p>
+              {r.email} {r.telefono}
+            </p>
             <p>
               Asientos:{" "}
               {r.asientos.map((a) => `${a.tipo} ${a.num_asiento}`).join(", ")}
@@ -124,13 +138,17 @@ export default function Reservas() {
             {r.estado === "PENDIENTE" && (
               <Boton
                 texto="Confirmar"
-                onClick={() => setPendiente({ accion: "confirmar", id: r.id_reserva })}
+                onClick={() =>
+                  setPendiente({ accion: "confirmar", id: r.id_reserva })
+                }
               />
             )}
             {r.estado !== "CANCELADA" && (
               <Boton
                 texto="Cancelar"
-                onClick={() => setPendiente({ accion: "cancelar", id: r.id_reserva })}
+                onClick={() =>
+                  setPendiente({ accion: "cancelar", id: r.id_reserva })
+                }
               />
             )}
           </div>
