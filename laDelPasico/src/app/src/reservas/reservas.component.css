@@ -41,7 +41,7 @@
 }
 
 .mapa-reservas {
-  overflow-x: auto;
+  margin-bottom: 100px;
 }
 
 @media (max-width: 640px) {

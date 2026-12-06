@@ -7,7 +7,10 @@
     <p>{{ evento.fecha | date: "dd/MM/yyyy HH:mm" }}</p>
 
     @if (!seccionSeleccionada) {
-      <div class="auditorio-esquema" aria-label="Seleccione una zona del auditorio">
+      <div
+        class="auditorio-esquema"
+        aria-label="Seleccione una zona del auditorio"
+      >
         <div class="auditorio-zonas">
           <div class="auditorio-zona auditorio-zona-platea">
             <h4>Platea</h4>
@@ -16,13 +19,13 @@
                 texto="Pares"
                 ancho="min(100%, 180px)"
                 alto="80px"
-                (accion)="seleccionarSeccion('PARES_PLATEA')"
+                (accion)="seleccionarSeccion('IMPARES_PLATEA')"
               ></app-boton-area>
               <app-boton-area
                 texto="Impares"
                 ancho="min(100%, 180px)"
                 alto="80px"
-                (accion)="seleccionarSeccion('IMPARES_PLATEA')"
+                (accion)="seleccionarSeccion('PARES_PLATEA')"
               ></app-boton-area>
             </div>
           </div>
@@ -33,13 +36,13 @@
                 texto="Pares"
                 ancho="min(100%, 180px)"
                 alto="80px"
-                (accion)="seleccionarSeccion('PARES_PATIO')"
+                (accion)="seleccionarSeccion('IMPARES_PATIO')"
               ></app-boton-area>
               <app-boton-area
                 texto="Impares"
                 ancho="min(100%, 180px)"
                 alto="80px"
-                (accion)="seleccionarSeccion('IMPARES_PATIO')"
+                (accion)="seleccionarSeccion('PARES_PATIO')"
               ></app-boton-area>
             </div>
           </div>
@@ -47,21 +50,27 @@
         <div class="auditorio-escenario">Escenario</div>
       </div>
     } @else {
-      <button type="button" class="btn btn-outline-secondary mb-3" (click)="volverAlEsquema()">
+      <button
+        type="button"
+        class="btn btn-outline-secondary mb-3"
+        (click)="volverAlEsquema()"
+      >
         &laquo; Volver al esquema
       </button>
       <h4>
         {{
-          seccionSeleccionada.includes('PLATEA')
-            ? 'Platea'
-            : 'Patio de butacas'
+          seccionSeleccionada.includes("PLATEA") ? "Platea" : "Patio de butacas"
         }}
         -
-        {{ filtroSeccion(seccionSeleccionada) === 'PARES' ? 'pares' : 'impares' }}
+        {{
+          filtroSeccion(seccionSeleccionada) === "PARES" ? "pares" : "impares"
+        }}
       </h4>
       <div class="mapa-reservas">
-        @if (seccionSeleccionada.includes('PLATEA')) {
-          <app-platea [filtro]="filtroSeccion(seccionSeleccionada)"></app-platea>
+        @if (seccionSeleccionada.includes("PLATEA")) {
+          <app-platea
+            [filtro]="filtroSeccion(seccionSeleccionada)"
+          ></app-platea>
         } @else {
           <app-patio-butacas
             [filtro]="filtroSeccion(seccionSeleccionada)"
