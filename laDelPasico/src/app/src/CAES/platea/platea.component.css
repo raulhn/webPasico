@@ -26,6 +26,6 @@
 .platea-lateral {
   display: flex;
   justify-content: space-between;
-  margin: 1.25rem auto 0;
+  margin: 2rem auto 0;
   width: calc(100% - 2rem);
 }
