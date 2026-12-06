@@ -1,17 +1,4 @@
-<div class="selector-area">
-  <app-boton-area
-    texto="Patio de butacas - impares"
-    ancho="min(100%, 260px)"
-    (accion)="seleccionarSeccion('IMPARES')"
-  ></app-boton-area>
-  <app-boton-area
-    texto="Patio de butacas - pares"
-    ancho="min(100%, 260px)"
-    (accion)="seleccionarSeccion('PARES')"
-  ></app-boton-area>
-</div>
-
-@if (seccionSeleccionada) {
+@if (filtro) {
   <div class="mapa-butacas">
     <div>
     <app-bloque-butacas
@@ -24,7 +11,7 @@
       [indice]="12"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <app-bloque-butacas
       tipo="PATIO"
@@ -36,7 +23,7 @@
       [indice]="4"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <app-bloque-butacas
       tipo="PATIO"
@@ -48,7 +35,7 @@
       [indice]="1"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     </div>
     <div class="pasillo"></div>
@@ -63,7 +50,7 @@
       [indice]="12"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <app-bloque-butacas
       tipo="PATIO"
@@ -75,7 +62,7 @@
       [indice]="4"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <app-bloque-butacas
       tipo="PATIO"
@@ -87,7 +74,7 @@
       [indice]="1"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     </div>
   </div>

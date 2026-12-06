@@ -1,17 +1,4 @@
-<div class="selector-area">
-  <app-boton-area
-    texto="Platea - impares"
-    ancho="min(100%, 220px)"
-    (accion)="seleccionarSeccion('IMPARES')"
-  ></app-boton-area>
-  <app-boton-area
-    texto="Platea - pares"
-    ancho="min(100%, 220px)"
-    (accion)="seleccionarSeccion('PARES')"
-  ></app-boton-area>
-</div>
-
-@if (seccionSeleccionada) {
+@if (filtro) {
   <div class="mapa-butacas">
     <div>
     <app-bloque-butacas
@@ -24,7 +11,7 @@
       [indice]="9"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <app-bloque-butacas
       tipo="PLATEA"
@@ -36,7 +23,7 @@
       [indice]="6"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <app-bloque-butacas
       tipo="PLATEA"
@@ -48,7 +35,7 @@
       [indice]="3"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <div style="margin-top: 30px"></div>
     <app-bloque-butacas
@@ -61,7 +48,7 @@
       [indice]="1"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     </div>
     <div>
@@ -75,7 +62,7 @@
       [indice]="9"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <app-bloque-butacas
       tipo="PLATEA"
@@ -87,7 +74,7 @@
       [indice]="6"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <app-bloque-butacas
       tipo="PLATEA"
@@ -99,7 +86,7 @@
       [indice]="3"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <div style="margin-top: 30px"></div>
     <app-bloque-butacas
@@ -111,7 +98,7 @@
       [indice]="1"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     </div>
   </div>
@@ -127,7 +114,7 @@
       [indice]="1"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <app-bloque-butacas
       tipo="PLATEA_LAT_IZQ"
@@ -139,7 +126,7 @@
       [indice]="2"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
   </div>
   <div class="rotar_platea_derecha" [style.width.px]="tamIconos * 7">
@@ -153,7 +140,7 @@
       [indice]="1"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
     <app-bloque-butacas
       tipo="PLATEA_LAT_DER"
@@ -165,7 +152,7 @@
       [indice]="2"
       [tamGap]="tamGap"
       [tamIconos]="tamIconos"
-      [filtro]="seccionSeleccionada"
+      [filtro]="filtro"
     ></app-bloque-butacas>
   </div>
   </div>

@@ -8,17 +8,34 @@ import { ReservasService } from '../../servicios/reservas.service';
 import { SeleccionAsientosService } from '../../servicios/seleccion-asientos.service';
 import { PatioButacasComponent } from '../CAES/patio-butacas/patio-butacas.component';
 import { PlateaComponent } from '../CAES/platea/platea.component';
+import { BotonAreaComponent } from '../componentes-UI/boton-area/boton-area.component';
+import { FiltroAsientos } from '../CAES/bloque-butacas/bloque-butacas.component';
+
+type SeccionAuditorio =
+  | 'PARES_PLATEA'
+  | 'IMPARES_PLATEA'
+  | 'PARES_PATIO'
+  | 'IMPARES_PATIO';
 
 @Component({
   selector: 'app-reservas',
-  imports: [CommonModule, FormsModule, RouterLink, PatioButacasComponent, PlateaComponent],
+  imports: [
+    CommonModule,
+    FormsModule,
+    RouterLink,
+    PatioButacasComponent,
+    PlateaComponent,
+    BotonAreaComponent,
+  ],
   templateUrl: './reservas.component.html',
+  styleUrl: './reservas.component.css',
 })
 export class ReservasComponent implements OnInit, OnDestroy {
   evento: any = null;
   cargando = true;
   enviando = false;
   idempotencyKey = crypto.randomUUID();
+  seccionSeleccionada: SeccionAuditorio | null = null;
 
   datos = {
     nombre: '',
@@ -54,9 +71,25 @@ export class ReservasComponent implements OnInit, OnDestroy {
       },
       error: () => {
         this.cargando = false;
-        Swal.fire({ icon: 'error', title: 'Oops...', text: 'No se ha podido cargar el evento' });
+        Swal.fire({
+          icon: 'error',
+          title: 'Oops...',
+          text: 'No se ha podido cargar el evento',
+        });
       },
     });
+  }
+
+  seleccionarSeccion(seccion: SeccionAuditorio): void {
+    this.seccionSeleccionada = seccion;
+  }
+
+  volverAlEsquema(): void {
+    this.seccionSeleccionada = null;
+  }
+
+  filtroSeccion(seccion: SeccionAuditorio): FiltroAsientos {
+    return seccion.startsWith('PARES') ? 'PARES' : 'IMPARES';
   }
 
   reservar() {
@@ -71,27 +104,29 @@ export class ReservasComponent implements OnInit, OnDestroy {
       id_evento: this.evento.id_evento,
       asientos,
     };
-    this.reservasService.registrarReserva(reserva, this.idempotencyKey).subscribe({
-      next: (respuesta) => {
-        this.enviando = false;
-        Swal.fire({
-          icon: 'success',
-          title: 'Reserva registrada',
-          text: `Su reserva nº ${respuesta.reserva.id_reserva} está pendiente de confirmación. Le hemos enviado un correo.`,
-        });
-        this.idempotencyKey = crypto.randomUUID();
-        this.seleccion.seleccionados.set([]);
-        this.cargarEvento();
-      },
-      error: (error) => {
-        this.enviando = false;
-        Swal.fire({
-          icon: 'error',
-          title: 'No se ha podido reservar',
-          text: error.error?.mensaje ?? 'Se ha producido un error',
-        });
-        this.cargarEvento();
-      },
-    });
+    this.reservasService
+      .registrarReserva(reserva, this.idempotencyKey)
+      .subscribe({
+        next: (respuesta) => {
+          this.enviando = false;
+          Swal.fire({
+            icon: 'success',
+            title: 'Reserva registrada',
+            text: `Su reserva nº ${respuesta.reserva.id_reserva} está pendiente de confirmación. Le hemos enviado un correo.`,
+          });
+          this.idempotencyKey = crypto.randomUUID();
+          this.seleccion.seleccionados.set([]);
+          this.cargarEvento();
+        },
+        error: (error) => {
+          this.enviando = false;
+          Swal.fire({
+            icon: 'error',
+            title: 'No se ha podido reservar',
+            text: error.error?.mensaje ?? 'Se ha producido un error',
+          });
+          this.cargarEvento();
+        },
+      });
   }
 }

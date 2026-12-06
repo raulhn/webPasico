@@ -1,0 +1,51 @@
+.auditorio-esquema {
+  border: 1px solid #dee2e6;
+  border-radius: 0.5rem;
+  margin: 1.5rem auto;
+  max-width: 900px;
+  padding: 1.25rem;
+}
+
+.auditorio-zonas {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.auditorio-zona {
+  border: 1px solid #adb5bd;
+  border-radius: 0.375rem;
+  padding: 1rem;
+  text-align: center;
+}
+
+.auditorio-zona h4 {
+  margin-bottom: 1rem;
+}
+
+.auditorio-opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.auditorio-escenario {
+  background-color: #343a40;
+  border-radius: 0.375rem;
+  color: #fff;
+  margin: 1.5rem auto 0;
+  max-width: 550px;
+  padding: 0.75rem;
+  text-align: center;
+}
+
+.mapa-reservas {
+  overflow-x: auto;
+}
+
+@media (max-width: 640px) {
+  .auditorio-zonas {
+    grid-template-columns: 1fr;
+  }
+}
