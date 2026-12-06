@@ -85,7 +85,7 @@
       Asientos seleccionados ({{ seleccion.seleccionados().length }}):
       @for (a of seleccion.seleccionados(); track a.tipo + a.num_asiento) {
         <span class="badge bg-primary me-1"
-          >{{ a.tipo }} {{ a.num_asiento }}</span
+          >{{ a.tipo }} - {{ a.num_asiento }}</span
         >
       }
     </p>
