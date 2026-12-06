@@ -26,7 +26,9 @@ export class ButacaComponent {
   constructor(private seleccion: SeleccionAsientosService) {}
 
   get ocupada(): boolean {
-    return !!this.tipo && this.seleccion.estaOcupado(this.tipo, this.numAsiento);
+    return (
+      !!this.tipo && this.seleccion.estaOcupado(this.tipo, this.numAsiento)
+    );
   }
 
   get seleccionado(): boolean {

@@ -1,20 +1,25 @@
-import { Component, OnInit, Input } from '@angular/core';
+import { Component, Input, Output, EventEmitter } from '@angular/core';
 
 @Component({
   selector: 'app-boton-area',
   templateUrl: './boton-area.component.html',
   styleUrls: ['./boton-area.component.css'],
-  standalone: false,
 })
-export class BotonAreaComponent implements OnInit {
-  eventos: any[] = [];
-  cargando = true;
-  error = false;
-
+export class BotonAreaComponent {
   @Input() texto: string = '';
-  @Input() accion: any;
+  @Input() color: string = '#0d6efd';
+  @Input() ancho: string = '100%';
+  @Input() alto: string = 'auto';
+  @Output() accion = new EventEmitter<void>();
 
-  constructor() {}
+  click() {
+    this.accion.emit();
+  }
 
-  ngOnInit(): void {}
+  keydown(event: KeyboardEvent) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      this.click();
+    }
+  }
 }

@@ -1,11 +1,21 @@
 .boton-area {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  z-index: 1000;
+  align-items: center;
+  border-radius: 0.375rem;
+  box-sizing: border-box;
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1rem;
+  text-align: center;
+  transition: filter 0.15s ease, transform 0.15s ease;
 }
 
-.boton-area:hover {
-  background-color: #0056b3;
+.boton-area:hover,
+.boton-area:focus-visible {
+  filter: brightness(0.9);
+  outline: 2px solid #212529;
+  outline-offset: 2px;
   transform: scale(1.1);
 }

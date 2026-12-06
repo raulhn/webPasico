@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { Input } from '@angular/core';
 import { ButacaComponent } from '../butaca/butaca.component';
 import { CommonModule } from '@angular/common';
+
+export type FiltroAsientos = 'IMPARES' | 'PARES';
 @Component({
   selector: 'app-bloque-butacas',
   imports: [ButacaComponent, CommonModule],
@@ -19,6 +21,7 @@ export class BloqueButacasComponent implements OnInit {
   @Input() tamGap: number = 5;
   @Input() tipo: string = '';
   @Input() lado: 'IZQ' | 'DER' = 'IZQ';
+  @Input() filtro: FiltroAsientos | null = null;
 
   arrayFilas: number[] = [];
   arrayButacas: number[] = [];
@@ -32,6 +35,13 @@ export class BloqueButacasComponent implements OnInit {
     const pasilloAlFinal = (this.lado === 'IZQ') === (this.reverse === 0);
     const desdePasillo = pasilloAlFinal ? this.butacas - posicion + 1 : posicion;
     return fila * 100 + 2 * desdePasillo - (this.lado === 'IZQ' ? 1 : 0);
+  }
+
+  mostrarAsiento(fila: number, posicion: number): boolean {
+    if (!this.filtro) return true;
+
+    const asiento = this.numeroAsiento(fila, posicion);
+    return this.filtro === 'IMPARES' ? asiento % 2 !== 0 : asiento % 2 === 0;
   }
 
   clickButaca(data: any) {

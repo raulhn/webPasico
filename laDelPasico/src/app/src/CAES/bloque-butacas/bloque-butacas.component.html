@@ -7,14 +7,16 @@
       [style.gap.px]="tamGap"
     >
       @for (butaca of arrayButacas; track butaca) {
-        <app-butaca
-          [fila]="fila"
-          [butaca]="butaca"
-          [tipo]="tipo"
-          [numAsiento]="numeroAsiento(fila, butaca)"
-          [tamIcono]="tamGap + tamIconos"
-          (clickButaca)="clickButaca($event)"
-        ></app-butaca>
+        @if (mostrarAsiento(fila, butaca)) {
+          <app-butaca
+            [fila]="fila"
+            [butaca]="butaca"
+            [tipo]="tipo"
+            [numAsiento]="numeroAsiento(fila, butaca)"
+            [tamIcono]="tamGap + tamIconos"
+            (clickButaca)="clickButaca($event)"
+          ></app-butaca>
+        }
       }
     </div>
   }

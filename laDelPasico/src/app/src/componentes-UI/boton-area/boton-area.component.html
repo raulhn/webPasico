@@ -1,1 +1,12 @@
-<div class="boton-area" (onClick)="accion()">{{ texto }}</div>
+<div
+  class="boton-area"
+  [style.width]="ancho"
+  [style.height]="alto"
+  [style.background-color]="color"
+  role="button"
+  tabindex="0"
+  (click)="click()"
+  (keydown)="keydown($event)"
+>
+  {{ texto }}
+</div>
