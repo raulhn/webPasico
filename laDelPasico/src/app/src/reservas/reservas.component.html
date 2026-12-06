@@ -14,7 +14,7 @@
         <div class="auditorio-zonas">
           <div class="auditorio-zona auditorio-zona-platea">
             <h4>Platea</h4>
-            <div class="auditorio-opciones" style="margin-bottom: 100px">
+            <div class="auditorio-opciones">
               <app-boton-area
                 texto="Pares"
                 ancho="min(100%, 180px)"
@@ -68,9 +68,11 @@
       </h4>
       <div class="mapa-reservas">
         @if (seccionSeleccionada.includes("PLATEA")) {
-          <app-platea
-            [filtro]="filtroSeccion(seccionSeleccionada)"
-          ></app-platea>
+          <div style="margin-bottom: 100px">
+            <app-platea
+              [filtro]="filtroSeccion(seccionSeleccionada)"
+            ></app-platea>
+          </div>
         } @else {
           <app-patio-butacas
             [filtro]="filtroSeccion(seccionSeleccionada)"
