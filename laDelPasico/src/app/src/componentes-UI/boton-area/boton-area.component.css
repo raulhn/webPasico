@@ -1,0 +1,11 @@
+.boton-area {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.boton-area:hover {
+  background-color: #0056b3;
+  transform: scale(1.1);
+}
