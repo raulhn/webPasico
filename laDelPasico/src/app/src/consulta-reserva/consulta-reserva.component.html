@@ -17,7 +17,7 @@
     <div class="card mt-4">
       <div class="card-body">
         <h5>{{ reserva.evento }}</h5>
-        <p>{{ reserva.fecha | date: 'dd/MM/yyyy HH:mm' }}</p>
+        <p>{{ formatearFecha(reserva.fecha) }}</p>
         <p>Estado: <strong>{{ reserva.estado }}</strong></p>
         <p>
           Asientos:

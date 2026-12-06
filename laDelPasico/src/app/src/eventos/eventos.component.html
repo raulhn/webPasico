@@ -15,7 +15,7 @@
           [routerLink]="['/reservas', evento.id_evento]"
         >
           <strong>{{ evento.nombre }}</strong>
-          <div>{{ evento.fecha | date: "dd/MM/yyyy HH:mm" }}</div>
+          <div>{{ formatearFecha(evento.fecha) }}</div>
           <small>Asientos reservados: {{ evento.asientos_reservados }}</small>
         </a>
       }

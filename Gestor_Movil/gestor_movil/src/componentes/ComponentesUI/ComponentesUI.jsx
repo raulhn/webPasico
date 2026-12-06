@@ -93,11 +93,7 @@ export function Selector({
   );
 }
 
-export function DropDown({
-  cabecera,
-  cuerpo,
-  expandidoInicial = false,
-}) {
+export function DropDown({ cabecera, cuerpo, expandidoInicial = false }) {
   const [expandido, setExpandido] = useState(expandidoInicial);
   const idContenido = useId();
 
@@ -109,15 +105,15 @@ export function DropDown({
         aria-expanded={expandido}
         aria-controls={idContenido}
         onClick={() => setExpandido((estadoActual) => !estadoActual)}
-        >
-          <div className="dropdown-cabecera-contenido">{cabecera}</div>
-          <span className="dropdown-indicador" aria-hidden="true">
-            {expandido ? "−" : "+"}
-          </span>
-        </button>
-        <div id={idContenido} className="dropdown-cuerpo" hidden={!expandido}>
-          {cuerpo}
-        </div>
+      >
+        <div className="dropdown-cabecera-contenido">{cabecera}</div>
+        <span className="dropdown-indicador" aria-hidden="true">
+          {expandido ? "−" : "+"}
+        </span>
+      </button>
+      <div id={idContenido} className="dropdown-cuerpo" hidden={!expandido}>
+        {cuerpo}
+      </div>
     </article>
   );
 }

@@ -6,6 +6,41 @@ const entradas = require("../logica/entradasAuditorio.js");
 const TIPOS_ASIENTO = ["PATIO", "PLATEA", "PLATEA_LAT_IZQ", "PLATEA_LAT_DER"];
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_ASIENTOS = 10;
+const FECHA_EVENTO_REGEX =
+  /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})(?::(\d{2}))?$/;
+
+function normalizarFechaEvento(fecha) {
+  const valor = typeof fecha === "string" ? fecha.trim() : "";
+  const coincidencia = FECHA_EVENTO_REGEX.exec(valor);
+  if (!coincidencia) return null;
+
+  const [, anio, mes, dia, horas, minutos, segundos = "00"] = coincidencia;
+  const fechaUtc = new Date(
+    Date.UTC(
+      Number(anio),
+      Number(mes) - 1,
+      Number(dia),
+      Number(horas),
+      Number(minutos),
+      Number(segundos),
+    ),
+  );
+
+  if (
+    fechaUtc.getUTCFullYear() !== Number(anio) ||
+    fechaUtc.getUTCMonth() !== Number(mes) - 1 ||
+    fechaUtc.getUTCDate() !== Number(dia) ||
+    Number(horas) > 23 ||
+    Number(minutos) > 59 ||
+    Number(segundos) > 59
+  ) {
+    return null;
+  }
+
+  // datetime-local representa la hora civil de España; no debe convertirse
+  // usando la zona horaria del servidor antes de guardarse en MySQL.
+  return `${anio}-${mes}-${dia} ${horas}:${minutos}:${segundos}`;
+}
 
 function validarReserva(body) {
   const { id_evento, nombre, primer_apellido, email, asientos, telefono } = body;
@@ -123,11 +158,12 @@ async function registrarEvento(req, res) {
   try {
     if (!(await comprobarAdministrador(req, res))) return;
     const { nombre, fecha } = req.body;
-    if (!nombre || nombre.length > 100 || !fecha || isNaN(new Date(fecha))) {
+    const fechaEvento = normalizarFechaEvento(fecha);
+    if (!nombre || nombre.length > 100 || !fechaEvento) {
       res.status(422).send({ error: true, mensaje: "Datos de evento no válidos" });
       return;
     }
-    const idEvento = await gestor.crearEvento(nombre, fecha);
+    const idEvento = await gestor.crearEvento(nombre, fechaEvento);
     res.status(201).send({ error: false, id_evento: idEvento });
   } catch (error) {
     responderError(res, error);

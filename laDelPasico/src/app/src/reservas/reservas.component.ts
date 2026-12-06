@@ -10,6 +10,7 @@ import { PatioButacasComponent } from '../CAES/patio-butacas/patio-butacas.compo
 import { PlateaComponent } from '../CAES/platea/platea.component';
 import { BotonAreaComponent } from '../componentes-UI/boton-area/boton-area.component';
 import { FiltroAsientos } from '../CAES/bloque-butacas/bloque-butacas.component';
+import { formatearFechaEspana } from '../logica/fechas';
 
 type SeccionAuditorio =
   | 'PARES_PLATEA'
@@ -51,6 +52,10 @@ export class ReservasComponent implements OnInit, OnDestroy {
     private reservasService: ReservasService,
     public seleccion: SeleccionAsientosService,
   ) {}
+
+  formatearFecha(fecha: string): string {
+    return formatearFechaEspana(fecha);
+  }
 
   ngOnInit(): void {
     this.seleccion.reiniciar();

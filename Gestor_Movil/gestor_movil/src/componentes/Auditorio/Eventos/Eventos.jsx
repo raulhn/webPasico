@@ -6,6 +6,14 @@ import { UsuarioContext } from "../../../contexto/UsuarioContext";
 import { useEventosAuditorio } from "../../../hooks/useEventosAuditorio";
 import { URL_SUBPATH } from "../../../config/Constantes";
 
+function formatearFechaEspana(fecha) {
+  const coincidencia =
+    /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(fecha);
+  if (!coincidencia) return fecha;
+  const [, anio, mes, dia, horas, minutos] = coincidencia;
+  return `${dia}/${mes}/${anio} ${horas}:${minutos}`;
+}
+
 export default function Eventos() {
   const { comprobarRoles } = useContext(UsuarioContext);
   const { eventos, loading, error } = useEventosAuditorio();
@@ -37,7 +45,7 @@ export default function Eventos() {
             datos={eventos.map((e) => [
               e.id_evento,
               e.nombre,
-              new Date(e.fecha).toLocaleString("es-ES"),
+              formatearFechaEspana(e.fecha),
               e.asientos_reservados,
             ])}
             accion={(idEvento) =>

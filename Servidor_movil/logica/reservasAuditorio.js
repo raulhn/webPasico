@@ -35,7 +35,8 @@ async function obtenerEventos(incluirPasados = false) {
   const filtro = incluirPasados ? "" : "WHERE fecha >= NOW()";
   return query(
     conexion.pool,
-    `SELECT e.id_evento, e.nombre, e.fecha,
+    `SELECT e.id_evento, e.nombre,
+            DATE_FORMAT(e.fecha, '%Y-%m-%d %H:%i:%s') AS fecha,
             COUNT(DISTINCT ar.id_asiento_reserva) AS asientos_reservados
        FROM ${esquema}.eventos e
        LEFT JOIN ${esquema}.reservas r
@@ -50,7 +51,9 @@ async function obtenerEventos(incluirPasados = false) {
 async function obtenerEvento(idEvento) {
   const eventos = await query(
     conexion.pool,
-    `SELECT id_evento, nombre, fecha FROM ${esquema}.eventos WHERE id_evento = ?`,
+    `SELECT id_evento, nombre,
+            DATE_FORMAT(fecha, '%Y-%m-%d %H:%i:%s') AS fecha
+       FROM ${esquema}.eventos WHERE id_evento = ?`,
     [idEvento],
   );
   if (eventos.length === 0) throw new Error("Evento no encontrado");
@@ -153,7 +156,8 @@ async function crearReserva(datos, asientos, idempotencyKey) {
 async function obtenerReserva(idReserva, email) {
   const reservas = await query(
     conexion.pool,
-    `SELECT r.*, e.nombre AS evento, e.fecha
+    `SELECT r.*, e.nombre AS evento,
+            DATE_FORMAT(e.fecha, '%Y-%m-%d %H:%i:%s') AS fecha
        FROM ${esquema}.reservas r
        INNER JOIN ${esquema}.eventos e ON e.id_evento = r.id_evento
       WHERE r.id_reserva = ? AND (? IS NULL OR LOWER(r.email) = LOWER(?))`,

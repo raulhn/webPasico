@@ -220,6 +220,11 @@
   border-collapse: collapse;
 }
 
+.data-table td th {
+  text-align: center;
+  justify-content: center;
+}
+
 .dropdown {
   border: 1px solid #d1d5db;
   border-radius: 8px;

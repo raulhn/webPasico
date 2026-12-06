@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
 import { ReservasService } from '../../servicios/reservas.service';
+import { formatearFechaEspana } from '../logica/fechas';
 
 @Component({
   selector: 'app-consulta-reserva',
@@ -16,6 +17,10 @@ export class ConsultaReservaComponent {
   reserva: any = null;
 
   constructor(private reservasService: ReservasService) {}
+
+  formatearFecha(fecha: string): string {
+    return formatearFechaEspana(fecha);
+  }
 
   consultar() {
     this.reservasService.consultarReserva(this.idReserva, this.email).subscribe({

@@ -4,7 +4,7 @@
     <p>Cargando...</p>
   } @else if (evento) {
     <h2>{{ evento.nombre }}</h2>
-    <p>{{ evento.fecha | date: "dd/MM/yyyy HH:mm" }}</p>
+    <p>{{ formatearFecha(evento.fecha) }}</p>
 
     @if (!seccionSeleccionada) {
       <div

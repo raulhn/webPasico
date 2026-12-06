@@ -1,10 +1,12 @@
-import { useContext, useState } from "react";
+import { useContext, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 import Cabecera from "../../Cabecera/Cabecera";
 import {
   Boton,
+  EntradaTexto,
   ModalAviso,
   ModalConfirmacion,
+  Selector,
 } from "../../ComponentesUI/ComponentesUI";
 import { UsuarioContext } from "../../../contexto/UsuarioContext";
 import { useReservasAuditorio } from "../../../hooks/useReservasAuditorio";
@@ -16,6 +18,31 @@ export default function Reservas() {
     useReservasAuditorio(idEvento);
   const [pendiente, setPendiente] = useState(null);
   const [mensajeError, setMensajeError] = useState(null);
+  const [filtroNombre, setFiltroNombre] = useState("");
+  const [filtroEmail, setFiltroEmail] = useState("");
+  const [filtroEstado, setFiltroEstado] = useState("");
+
+  const reservasFiltradas = useMemo(() => {
+    const nombre = filtroNombre.trim().toLocaleLowerCase();
+    const email = filtroEmail.trim().toLocaleLowerCase();
+
+    return reservas.filter((reserva) => {
+      const nombreReserva = [
+        reserva.nombre,
+        reserva.primer_apellido,
+        reserva.segundo_apellido,
+      ]
+        .filter(Boolean)
+        .join(" ")
+        .toLocaleLowerCase();
+
+      return (
+        nombreReserva.includes(nombre) &&
+        reserva.email.toLocaleLowerCase().includes(email) &&
+        (!filtroEstado || reserva.estado === filtroEstado)
+      );
+    });
+  }, [filtroEmail, filtroEstado, filtroNombre, reservas]);
 
   if (!comprobarRoles(["ADMINISTRADOR"])) {
     return (
@@ -40,10 +67,48 @@ export default function Reservas() {
       <Cabecera />
       <div style={{ padding: "20px" }}>
         <h1>Reservas del evento</h1>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "10px",
+            alignItems: "center",
+            marginBottom: "20px",
+          }}
+        >
+          <EntradaTexto
+            setTexto={setFiltroNombre}
+            width="220px"
+            placeholder="Nombre de la persona"
+          />
+          <EntradaTexto
+            setTexto={setFiltroEmail}
+            width="220px"
+            placeholder="Correo electrónico"
+          />
+          <Selector
+            valor={filtroEstado}
+            setValor={setFiltroEstado}
+            width="170px"
+            height="30px"
+            opciones={[
+              { valor: "", etiqueta: "Todos los estados" },
+              { valor: "CONFIRMADA", etiqueta: "Confirmadas" },
+              { valor: "PENDIENTE", etiqueta: "Pendientes" },
+              { valor: "CANCELADA", etiqueta: "Canceladas" },
+            ]}
+          />
+        </div>
         {loading && <p>Cargando...</p>}
         {error && <p>Error: {error}</p>}
         {!loading && !error && reservas.length === 0 && <p>No hay reservas.</p>}
-        {reservas.map((r) => (
+        {!loading &&
+          !error &&
+          reservas.length > 0 &&
+          reservasFiltradas.length === 0 && (
+            <p>No hay reservas que coincidan con los filtros.</p>
+          )}
+        {reservasFiltradas.map((r) => (
           <div key={r.id_reserva} className="card" style={{ marginBottom: 10, padding: 10 }}>
             <p>
               <strong>
