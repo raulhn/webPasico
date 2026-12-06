@@ -7,8 +7,9 @@ import { useEventosAuditorio } from "../../../hooks/useEventosAuditorio";
 import { URL_SUBPATH } from "../../../config/Constantes";
 
 function formatearFechaEspana(fecha) {
-  const coincidencia =
-    /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(fecha);
+  const coincidencia = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/.exec(
+    fecha,
+  );
   if (!coincidencia) return fecha;
   const [, anio, mes, dia, horas, minutos] = coincidencia;
   return `${dia}/${mes}/${anio} ${horas}:${minutos}`;
@@ -31,7 +32,7 @@ export default function Eventos() {
   return (
     <>
       <Cabecera />
-      <div style={{ padding: "20px" }}>
+      <div style={{ padding: "30px", gap: "10px" }}>
         <h1>Eventos del auditorio</h1>
         <Boton
           texto="Registrar evento"

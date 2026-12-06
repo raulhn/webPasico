@@ -18,6 +18,7 @@ function removeAccents(text) {
     .replace(/[\u0300-\u036f]/g, "")
     .normalize();
 }
+
 export default function Reservas() {
   const { idEvento } = useParams();
   const { comprobarRoles } = useContext(UsuarioContext);
@@ -34,7 +35,7 @@ export default function Reservas() {
     const email = filtroEmail.trim().toLocaleLowerCase();
 
     return reservas.filter((reserva) => {
-      const nombreReserva = [
+      let nombreReserva = [
         reserva.nombre,
         reserva.primer_apellido,
         reserva.segundo_apellido,
@@ -43,9 +44,12 @@ export default function Reservas() {
         .join(" ")
         .toLocaleLowerCase();
 
+      nombreReserva = removeAccents(nombreReserva);
+      let emailReserva = removeAccents(reserva.email);
+
       return (
         nombreReserva.includes(removeAccents(nombre)) &&
-        reserva.email.toLocaleLowerCase().includes(removeAccents(email)) &&
+        emailReserva.toLocaleLowerCase().includes(removeAccents(email)) &&
         (!filtroEstado || reserva.estado === filtroEstado)
       );
     });
@@ -72,7 +76,7 @@ export default function Reservas() {
   return (
     <>
       <Cabecera />
-      <div style={{ padding: "20px" }}>
+      <div style={{ padding: "30px" }}>
         <h1>Reservas del evento</h1>
         <div
           style={{

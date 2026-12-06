@@ -43,7 +43,9 @@ export default function RegistrarEvento() {
   return (
     <>
       <Cabecera />
-      <div style={{ padding: "20px", display: "grid", gap: "10px", maxWidth: 400 }}>
+      <div
+        style={{ padding: "30px", display: "grid", gap: "10px", maxWidth: 400 }}
+      >
         <h1>Registrar evento</h1>
         <EntradaTexto
           valorDefecto={nombre}
