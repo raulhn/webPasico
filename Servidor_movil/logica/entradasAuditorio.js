@@ -3,6 +3,7 @@ const path = require("path");
 const QRCode = require("qrcode");
 const libreOffice = require("libreoffice-convert");
 const nodemail = require("./nodemail.js");
+const parametros = require("./parametros.js");
 
 libreOffice.convertAsync = require("util").promisify(libreOffice.convert);
 
@@ -43,7 +44,11 @@ async function generarQrRtf(reserva) {
 
 async function generarEntradaPdf(reserva) {
   let texto = (await fs.readFile(RUTA_PLANTILLA)).toString();
-  const nombre = [reserva.nombre, reserva.primer_apellido, reserva.segundo_apellido]
+  const nombre = [
+    reserva.nombre,
+    reserva.primer_apellido,
+    reserva.segundo_apellido,
+  ]
     .filter(Boolean)
     .join(" ");
   const valores = {
@@ -79,6 +84,23 @@ function enviarConfirmacionPendiente(reserva) {
   );
 }
 
+async function enviarAvisoReservaAdministrador(reserva) {
+  try {
+    const email = await parametros.obtener_valor("EMAIL_ADMINISTRADOR_CAES");
+
+    return nodemail.enviarEmail(
+      email.valor,
+      cuerpo(
+        reserva,
+        "Se ha realizado una nueva reserva en el auditorio. Por favor, revisa y confirma la reserva.",
+      ),
+    );
+  } catch (error) {
+    console.error("Error al enviar aviso al administrador:", error);
+    throw new Error("Error al enviar aviso al administrador");
+  }
+}
+
 async function enviarConfirmacionConfirmada(reserva) {
   const pdf = await generarEntradaPdf(reserva);
   return nodemail.enviarEmail(
@@ -105,4 +127,5 @@ module.exports = {
   enviarConfirmacionPendiente,
   enviarConfirmacionConfirmada,
   enviarConfirmacionCancelada,
+  enviarAvisoReservaAdministrador,
 };

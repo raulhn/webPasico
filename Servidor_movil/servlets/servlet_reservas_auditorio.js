@@ -43,7 +43,8 @@ function normalizarFechaEvento(fecha) {
 }
 
 function validarReserva(body) {
-  const { id_evento, nombre, primer_apellido, email, asientos, telefono } = body;
+  const { id_evento, nombre, primer_apellido, email, asientos, telefono } =
+    body;
   if (!id_evento || !nombre || !primer_apellido || !email) {
     return "Datos de reserva incompletos";
   }
@@ -97,7 +98,10 @@ async function obtenerEventos(req, res) {
 
 async function obtenerEvento(req, res) {
   try {
-    res.send({ error: false, evento: await gestor.obtenerEvento(req.params.id_evento) });
+    res.send({
+      error: false,
+      evento: await gestor.obtenerEvento(req.params.id_evento),
+    });
   } catch (error) {
     responderError(res, error);
   }
@@ -118,6 +122,7 @@ async function registrarReserva(req, res) {
     if (!respuesta.repetida) {
       const reserva = await gestor.obtenerReserva(respuesta.id_reserva, null);
       notificar(entradas.enviarConfirmacionPendiente, reserva);
+      notificar(entradas.enviarAvisoReservaAdministrador, reserva);
     }
     res.status(201).send({
       error: false,
@@ -139,7 +144,10 @@ async function consultarReserva(req, res) {
     }
     res.send({
       error: false,
-      reserva: await gestor.obtenerReserva(req.params.id_reserva, req.query.email),
+      reserva: await gestor.obtenerReserva(
+        req.params.id_reserva,
+        req.query.email,
+      ),
     });
   } catch (error) {
     responderError(res, error);
@@ -147,9 +155,13 @@ async function consultarReserva(req, res) {
 }
 
 async function comprobarAdministrador(req, res) {
-  const permitido = await servletComun.comprobarRol(req, res, [constantes.ADMINISTRADOR]);
+  const permitido = await servletComun.comprobarRol(req, res, [
+    constantes.ADMINISTRADOR,
+  ]);
   if (!permitido) {
-    res.status(403).send({ error: true, mensaje: "No tienes permisos de administrador" });
+    res
+      .status(403)
+      .send({ error: true, mensaje: "No tienes permisos de administrador" });
   }
   return permitido;
 }
@@ -160,7 +172,9 @@ async function registrarEvento(req, res) {
     const { nombre, fecha } = req.body;
     const fechaEvento = normalizarFechaEvento(fecha);
     if (!nombre || nombre.length > 100 || !fechaEvento) {
-      res.status(422).send({ error: true, mensaje: "Datos de evento no válidos" });
+      res
+        .status(422)
+        .send({ error: true, mensaje: "Datos de evento no válidos" });
       return;
     }
     const idEvento = await gestor.crearEvento(nombre, fechaEvento);
@@ -201,23 +215,38 @@ async function cambiarEstado(req, res, estado, envio) {
 }
 
 async function confirmarReserva(req, res) {
-  return cambiarEstado(req, res, "CONFIRMADA", entradas.enviarConfirmacionConfirmada);
+  return cambiarEstado(
+    req,
+    res,
+    "CONFIRMADA",
+    entradas.enviarConfirmacionConfirmada,
+  );
 }
 
 async function cancelarReserva(req, res) {
-  return cambiarEstado(req, res, "CANCELADA", entradas.enviarConfirmacionCancelada);
+  return cambiarEstado(
+    req,
+    res,
+    "CANCELADA",
+    entradas.enviarConfirmacionCancelada,
+  );
 }
 
 async function validarEntrada(req, res) {
   try {
     if (!(await comprobarAdministrador(req, res))) return;
     if (!req.body.id_reserva || !req.body.id_evento) {
-      res.status(422).send({ error: true, mensaje: "Datos de entrada incompletos" });
+      res
+        .status(422)
+        .send({ error: true, mensaje: "Datos de entrada incompletos" });
       return;
     }
     res.send({
       error: false,
-      validacion: await gestor.validarEntrada(req.body.id_reserva, req.body.id_evento),
+      validacion: await gestor.validarEntrada(
+        req.body.id_reserva,
+        req.body.id_evento,
+      ),
     });
   } catch (error) {
     responderError(res, error);
