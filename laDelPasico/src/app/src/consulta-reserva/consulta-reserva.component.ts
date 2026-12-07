@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
 import { ReservasService } from '../../servicios/reservas.service';
+import { desglosarNumeroAsiento } from '../../servicios/seleccion-asientos.service';
 import { formatearFechaEspana } from '../logica/fechas';
 
 @Component({
@@ -20,6 +21,10 @@ export class ConsultaReservaComponent {
 
   formatearFecha(fecha: string): string {
     return formatearFechaEspana(fecha);
+  }
+
+  desglosarAsiento(numAsiento: number) {
+    return desglosarNumeroAsiento(numAsiento);
   }
 
   consultar() {

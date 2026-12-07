@@ -5,7 +5,10 @@ import { ActivatedRoute, RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
 import { EventosService } from '../../servicios/eventos.service';
 import { ReservasService } from '../../servicios/reservas.service';
-import { SeleccionAsientosService } from '../../servicios/seleccion-asientos.service';
+import {
+  desglosarNumeroAsiento,
+  SeleccionAsientosService,
+} from '../../servicios/seleccion-asientos.service';
 import { PatioButacasComponent } from '../CAES/patio-butacas/patio-butacas.component';
 import { PlateaComponent } from '../CAES/platea/platea.component';
 import { BotonAreaComponent } from '../componentes-UI/boton-area/boton-area.component';
@@ -55,6 +58,10 @@ export class ReservasComponent implements OnInit, OnDestroy {
 
   formatearFecha(fecha: string): string {
     return formatearFechaEspana(fecha);
+  }
+
+  desglosarAsiento(numAsiento: number) {
+    return desglosarNumeroAsiento(numAsiento);
   }
 
   ngOnInit(): void {

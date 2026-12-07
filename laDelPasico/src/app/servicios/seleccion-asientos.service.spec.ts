@@ -1,5 +1,8 @@
 import { TestBed } from '@angular/core/testing';
-import { SeleccionAsientosService } from './seleccion-asientos.service';
+import {
+  desglosarNumeroAsiento,
+  SeleccionAsientosService,
+} from './seleccion-asientos.service';
 
 describe('SeleccionAsientosService', () => {
   let service: SeleccionAsientosService;
@@ -31,5 +34,9 @@ describe('SeleccionAsientosService', () => {
     service.alternar('PATIO', 101);
     service.establecerOcupados([{ tipo: 'PATIO', num_asiento: 101 }]);
     expect(service.seleccionados().length).toBe(0);
+  });
+
+  it('separa la fila y el número de asiento codificados', () => {
+    expect(desglosarNumeroAsiento(307)).toEqual({ fila: 3, asiento: 7 });
   });
 });

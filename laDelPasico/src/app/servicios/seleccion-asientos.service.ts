@@ -5,6 +5,20 @@ export interface Asiento {
   num_asiento: number;
 }
 
+export interface UbicacionAsiento {
+  fila: number;
+  asiento: number;
+}
+
+export function desglosarNumeroAsiento(
+  numAsiento: number,
+): UbicacionAsiento {
+  return {
+    fila: Math.floor(numAsiento / 100),
+    asiento: numAsiento % 100,
+  };
+}
+
 @Injectable({ providedIn: 'root' })
 export class SeleccionAsientosService {
   static readonly MAX_ASIENTOS = 10;

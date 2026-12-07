@@ -22,7 +22,11 @@
         <p>
           Asientos:
           @for (a of reserva.asientos; track a.tipo + a.num_asiento) {
-            <span class="badge bg-secondary me-1">{{ a.tipo }} {{ a.num_asiento }}</span>
+            @let ubicacion = desglosarAsiento(a.num_asiento);
+            <span class="badge bg-secondary me-1"
+              >{{ a.tipo }} - Fila {{ ubicacion.fila }} - Asiento
+              {{ ubicacion.asiento }}</span
+            >
           }
         </p>
       </div>
