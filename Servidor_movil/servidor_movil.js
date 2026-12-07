@@ -399,6 +399,10 @@ app.get(
   "/obtener_max_paginas_impresion",
   servletSolicitudesImpresion.obtenerMaxPaginas,
 );
+app.get(
+  "/obtener_max_paginas_impresion_api",
+  servletSolicitudesImpresion.obtenerMaxPaginasApi,
+);
 
 // Agenda Eventos //
 app.post("/registrar_agenda_evento", servletAgendaEvento.registrarEvento);

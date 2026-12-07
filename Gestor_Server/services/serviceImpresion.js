@@ -15,7 +15,6 @@ const ESTADOS_FINALES = new Set([
   "ERROR_FINAL",
   "CANCELADA",
 ]);
-const MAX_PAGINAS_POR_ARCHIVO = 6;
 
 function obtenerConfiguracion() {
   const cola = process.env.CUPS_PRINTER;
@@ -131,7 +130,7 @@ async function escalarPdf(rutaPdf, escala) {
   await fs.writeFile(rutaPdf, await documentoEscalado.save(), { mode: 0o600 });
 }
 
-function validarOpciones(opciones) {
+function validarOpciones(opciones, maxPaginas) {
   const escala = Number(opciones.escala);
   if (!Number.isInteger(escala) || escala < 25 || escala > 200) {
     throw new Error("La escala de impresión debe estar entre 25 y 200");
@@ -145,11 +144,7 @@ function validarOpciones(opciones) {
   }
 
   if (!opciones.rango_paginas) {
-    throw new Error(
-      "Debe indicar un rango de hasta " +
-        MAX_PAGINAS_POR_ARCHIVO +
-        " páginas para imprimir archivos PDF",
-    );
+    throw new Error("Debe indicar un rango de páginas para imprimir archivos PDF");
   }
 
   let numeroPaginas = 0;
@@ -170,10 +165,10 @@ function validarOpciones(opciones) {
 
     for (let pagina = inicio; pagina <= fin; pagina += 1) {
       numeroPaginas += 1;
-      if (numeroPaginas > MAX_PAGINAS_POR_ARCHIVO) {
+      if (maxPaginas && numeroPaginas > maxPaginas) {
         throw new Error(
           "No se pueden imprimir más de " +
-            MAX_PAGINAS_POR_ARCHIVO +
+            maxPaginas +
             " páginas por archivo",
         );
       }
@@ -181,9 +176,9 @@ function validarOpciones(opciones) {
   }
 }
 
-function construirArgumentosCups(solicitud, fichero) {
+function construirArgumentosCups(solicitud, fichero, maxPaginas) {
   if (fichero.mime_type === "application/pdf") {
-    validarOpciones(solicitud.opciones);
+    validarOpciones(solicitud.opciones, maxPaginas);
   }
 
   const argumentos = ["-d", obtenerConfiguracion().cola];
@@ -231,6 +226,18 @@ async function llamarServicioMovil(ruta, opciones) {
   return resultado;
 }
 
+async function obtenerMaxPaginasMovil() {
+  const resultado = await llamarServicioMovil(
+    "obtener_max_paginas_impresion_api",
+    { method: "GET" },
+  );
+  const maxPaginas = Number.parseInt(resultado.maxPaginas, 10);
+  if (!Number.isInteger(maxPaginas) || maxPaginas <= 0) {
+    throw new Error("Servidor_movil devolvió un máximo de páginas no válido");
+  }
+  return maxPaginas;
+}
+
 async function reclamarSolicitudes() {
   const configuracion = obtenerConfiguracion();
   const resultado = await llamarServicioMovil(
@@ -264,19 +271,27 @@ async function imprimirSolicitud(solicitud) {
   );
   await actualizarSolicitud(solicitud.nid_solicitud_impresion, "IMPRIMIENDO");
   let trabajoCups;
+  let maxPaginas;
 
   try {
     for (const fichero of solicitud.archivos) {
+      if (fichero.mime_type === "application/pdf" && !maxPaginas) {
+        maxPaginas = await obtenerMaxPaginasMovil();
+      }
       const ficheroTemporal = await descargarFichero(
         solicitud,
         fichero,
         directorioTemporal,
       );
       if (ficheroTemporal.mime_type === "application/pdf") {
-        validarOpciones(solicitud.opciones);
+        validarOpciones(solicitud.opciones, maxPaginas);
         await escalarPdf(ficheroTemporal.ruta_local, solicitud.opciones.escala);
       }
-      const argumentos = construirArgumentosCups(solicitud, ficheroTemporal);
+      const argumentos = construirArgumentosCups(
+        solicitud,
+        ficheroTemporal,
+        maxPaginas,
+      );
       const { stdout } = await execFileAsync("lp", argumentos, {
         timeout: obtenerConfiguracion().timeout,
         env: {

@@ -519,6 +519,28 @@ async function obtenerMaxPaginas(req, res) {
   }
 }
 
+function obtenerMaxPaginasApi(req, res) {
+  servletComun.comprobacionAccesoAPIKey(req, res, async () => {
+    try {
+      const maxPaginas = await gestorSolicitudesImpresion.obtenerMaxPaginas();
+      res.status(200).send({
+        error: false,
+        maxPaginas,
+      });
+    } catch (error) {
+      console.error(
+        "servlet_solicitudes_impresion -> obtenerMaxPaginasApi:",
+        error,
+      );
+      res.status(error.estadoHttp || 400).send({
+        error: true,
+        mensaje: error.message || "No se ha podido obtener el máximo de páginas",
+        codigo: error.codigo || "IMPRESION_MAX_PAGINAS",
+      });
+    }
+  });
+}
+
 module.exports.inspeccionarPartituraDrive = inspeccionarPartituraDrive;
 module.exports.explorarPartituraImpresion = explorarPartituraImpresion;
 module.exports.registrarSolicitudImpresion = registrarSolicitudImpresion;
@@ -527,6 +549,7 @@ module.exports.obtenerSolicitudImpresion = obtenerSolicitudImpresion;
 module.exports.cancelarSolicitudImpresion = cancelarSolicitudImpresion;
 module.exports.obtenerConfiguracionCuota = obtenerConfiguracionCuota;
 module.exports.actualizarConfiguracionCuota = actualizarConfiguracionCuota;
+module.exports.obtenerMaxPaginasApi = obtenerMaxPaginasApi;
 module.exports.reclamarSolicitudesImpresion = reclamarSolicitudesImpresion;
 module.exports.actualizarSolicitudImpresion = actualizarSolicitudImpresion;
 module.exports.descargarSolicitudImpresionArchivo =
