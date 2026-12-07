@@ -27,14 +27,30 @@ function formatearFecha(fecha) {
   });
 }
 
-function formatearAsientos(asientos) {
-  return asientos
+function describirAsientos(asientos) {
+  return asientos.map((a) => {
+    const fila = Math.floor(a.num_asiento / 100);
+    const asiento = a.num_asiento % 100;
+    return `${a.tipo} - Fila ${fila} - Asiento ${asiento}`;
+  });
+}
+
+function formatearAsientosHtml(asientos) {
+  return (
+    "<ul>" +
+    describirAsientos(asientos)
+      .map((asiento) => `<li>${asiento}</li>`)
+      .join("") +
+    "</ul>"
+  );
+}
+
+function formatearAsientosRtf(asientos) {
+  return describirAsientos(asientos)
     .map((a) => {
-      const fila = Math.floor(a.num_asiento / 100);
-      const asiento = a.num_asiento % 100;
-      return `${a.tipo} - Fila ${fila} - Asiento ${asiento}`;
+      return escaparRtf(a);
     })
-    .join(", ");
+    .join("\\line ");
 }
 
 async function generarQrRtf(reserva) {
@@ -62,7 +78,7 @@ async function generarEntradaPdf(reserva) {
     "||FECHA_EVENTO||": escaparRtf(formatearFecha(reserva.fecha)),
     "||ID_RESERVA||": escaparRtf(reserva.id_reserva),
     "||NOMBRE_PERSONA||": escaparRtf(nombre),
-    "||ASIENTOS||": escaparRtf(formatearAsientos(reserva.asientos)),
+    "||ASIENTOS||": formatearAsientosRtf(reserva.asientos),
   };
   for (const [clave, valor] of Object.entries(valores)) {
     texto = texto.split(clave).join(valor);
@@ -75,7 +91,7 @@ function cuerpo(reserva, mensaje) {
   return (
     `<p>Hola ${reserva.nombre},</p><p>${mensaje}</p>` +
     `<p>Evento: <b>${reserva.evento}</b><br>Fecha: ${formatearFecha(reserva.fecha)}<br>` +
-    `Reserva nº ${reserva.id_reserva}<br>Asientos: ${formatearAsientos(reserva.asientos)}</p>`
+    `Reserva nº ${reserva.id_reserva}<br>Asientos:</p>${formatearAsientosHtml(reserva.asientos)}`
   );
 }
 
@@ -94,7 +110,7 @@ function cuerpoAdministrador(reserva, mensaje) {
   return (
     `<p>${mensaje}</p>` +
     `<p>Evento: <b>${reserva.evento}</b><br>Fecha: ${formatearFecha(reserva.fecha)}<br>` +
-    `Reserva nº ${reserva.id_reserva}<br>Asientos: ${formatearAsientos(reserva.asientos)}</p>`
+    `Reserva nº ${reserva.id_reserva}<br>Asientos:</p>${formatearAsientosHtml(reserva.asientos)}`
   );
 }
 

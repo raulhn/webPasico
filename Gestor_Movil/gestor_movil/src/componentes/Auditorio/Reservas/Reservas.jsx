@@ -135,16 +135,20 @@ export default function Reservas() {
             <p>
               {r.email} {r.telefono}
             </p>
-            <p>
-              Asientos:{" "}
-              {r.asientos
-                .map((a) => {
+            <div>
+              Asientos:
+              <ul style={{ marginTop: 5, marginBottom: 10 }}>
+                {r.asientos.map((a) => {
                   const fila = Math.floor(a.num_asiento / 100);
                   const asiento = a.num_asiento % 100;
-                  return `${a.tipo} - Fila ${fila} - Asiento ${asiento}`;
-                })
-                .join(", ")}
-            </p>
+                  return (
+                    <li key={`${a.tipo}-${a.num_asiento}`}>
+                      {a.tipo} - Fila {fila} - Asiento {asiento}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
             {r.estado === "PENDIENTE" && (
               <Boton
                 texto="Confirmar"
