@@ -84,13 +84,22 @@ function enviarConfirmacionPendiente(reserva) {
   );
 }
 
+function cuerpoAdministrador(reserva, mensaje) {
+  return (
+    `<p>${mensaje}</p>` +
+    `<p>Evento: <b>${reserva.evento}</b><br>Fecha: ${formatearFecha(reserva.fecha)}<br>` +
+    `Reserva nº ${reserva.id_reserva}<br>Asientos: ${formatearAsientos(reserva.asientos)}</p>`
+  );
+}
+
 async function enviarAvisoReservaAdministrador(reserva) {
   try {
     const email = await parametros.obtener_valor("EMAIL_ADMINISTRADOR_CAES");
 
     return nodemail.enviarEmail(
       email.valor,
-      cuerpo(
+      "Nueva reserva de auditorio",
+      cuerpoAdministrador(
         reserva,
         "Se ha realizado una nueva reserva en el auditorio. Por favor, revisa y confirma la reserva.",
       ),
