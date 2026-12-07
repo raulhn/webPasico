@@ -149,22 +149,24 @@ export default function Reservas() {
                 })}
               </ul>
             </div>
-            {r.estado === "PENDIENTE" && (
-              <Boton
-                texto="Confirmar"
-                onClick={() =>
-                  setPendiente({ accion: "confirmar", id: r.id_reserva })
-                }
-              />
-            )}
-            {r.estado !== "CANCELADA" && (
-              <Boton
-                texto="Cancelar"
-                onClick={() =>
-                  setPendiente({ accion: "cancelar", id: r.id_reserva })
-                }
-              />
-            )}
+            <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              {r.estado === "PENDIENTE" && (
+                <Boton
+                  texto="Confirmar"
+                  onClick={() =>
+                    setPendiente({ accion: "confirmar", id: r.id_reserva })
+                  }
+                />
+              )}
+              {r.estado !== "CANCELADA" && (
+                <Boton
+                  texto="Cancelar"
+                  onClick={() =>
+                    setPendiente({ accion: "cancelar", id: r.id_reserva })
+                  }
+                />
+              )}
+            </div>
           </div>
         ))}
       </div>
