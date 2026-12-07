@@ -137,7 +137,13 @@ export default function Reservas() {
             </p>
             <p>
               Asientos:{" "}
-              {r.asientos.map((a) => `${a.tipo} ${a.num_asiento}`).join(", ")}
+              {r.asientos
+                .map((a) => {
+                  const fila = Math.floor(a.num_asiento / 100);
+                  const asiento = a.num_asiento % 100;
+                  return `${a.tipo} - Fila ${fila} - Asiento ${asiento}`;
+                })
+                .join(", ")}
             </p>
             {r.estado === "PENDIENTE" && (
               <Boton
