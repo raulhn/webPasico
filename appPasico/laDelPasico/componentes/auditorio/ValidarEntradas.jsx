@@ -72,6 +72,8 @@ export default function ValidarEntradas() {
         const v = respuesta.validacion;
         setResultado({
           tipo: v.estado,
+          evento: v.evento,
+          asientos: v.asientos || [],
           mensaje:
             v.estado === "VALIDA"
               ? `Entrada válida. Validaciones: ${v.veces}`
@@ -94,6 +96,21 @@ export default function ValidarEntradas() {
       <View style={[estilos.centrado, { backgroundColor: color }]}>
         <Text style={estilos.titulo}>{resultado.tipo}</Text>
         <Text style={estilos.titulo}>{resultado.mensaje}</Text>
+        {resultado.evento ? (
+          <View style={estilos.detalles}>
+            <Text style={estilos.detalleTitulo}>Evento: {resultado.evento}</Text>
+            <Text style={estilos.detalleTitulo}>Asientos:</Text>
+            {resultado.asientos.map((asiento) => (
+              <Text
+                key={`${asiento.tipo}-${asiento.num_asiento}`}
+                style={estilos.asiento}
+              >
+                • {asiento.tipo} - Fila {Math.floor(asiento.num_asiento / 100)} -
+                Asiento {asiento.num_asiento % 100}
+              </Text>
+            ))}
+          </View>
+        ) : null}
         <Boton
           onPress={siguiente}
           nombre="Escanear otra"
@@ -126,4 +143,7 @@ const estilos = StyleSheet.create({
   },
   texto: { fontSize: 16, textAlign: "center" },
   titulo: { fontSize: 22, fontWeight: "bold", color: "#fff", textAlign: "center" },
+  detalles: { alignSelf: "stretch", gap: 6 },
+  detalleTitulo: { fontSize: 18, fontWeight: "bold", color: "#fff" },
+  asiento: { fontSize: 16, color: "#fff" },
 });

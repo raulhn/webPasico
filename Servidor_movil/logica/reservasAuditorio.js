@@ -238,7 +238,14 @@ async function validarEntrada(idReserva, idEvento) {
     `SELECT COUNT(*) AS veces FROM ${esquema}.validacion_entradas WHERE id_reserva = ? AND estado = 'VALIDA'`,
     [idReserva],
   );
-  return { valida: esValida, estado, veces: conteo[0].veces };
+  const reserva = await obtenerReserva(idReserva, null);
+  return {
+    valida: esValida,
+    estado,
+    veces: conteo[0].veces,
+    evento: reserva.evento,
+    asientos: reserva.asientos,
+  };
 }
 
 module.exports = {
