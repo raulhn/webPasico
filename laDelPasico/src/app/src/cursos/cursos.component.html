@@ -15,10 +15,13 @@
           <span class="badge text-bg-primary">{{ curso.tipo }}</span>
           <p class="mb-2">{{ curso.descripcion }}</p>
           @if (curso.fecha_inicio) {
-            <p class="mb-2">Inicio: {{ curso.fecha_inicio | date: 'dd/MM/yyyy' }}</p>
+            <p class="mb-2">
+              Inicio: {{ curso.fecha_inicio | date: "dd/MM/yyyy" }}
+            </p>
           }
           <a
             class="btn btn-primary"
+            style="text-color: white; text-decoration: none"
             [routerLink]="['/cursos/inscripcion', curso.nid_curso]"
           >
             Inscribirme
