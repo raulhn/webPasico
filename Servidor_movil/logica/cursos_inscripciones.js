@@ -4,7 +4,9 @@ const gestorBaseDatos = require("./base_datos.js");
 const parametros = require("./parametros.js");
 
 function fechaValida(fecha) {
-  return fecha === null || fecha === undefined || /^\d{4}-\d{2}-\d{2}$/.test(fecha);
+  return (
+    fecha === null || fecha === undefined || /^\d{4}-\d{2}-\d{2}$/.test(fecha)
+  );
 }
 
 function validarCurso(datos) {
@@ -63,10 +65,7 @@ async function obtenerCurso(nidCurso) {
 }
 
 async function obtenerCursos(disponibles = false) {
-  let sql =
-    "SELECT * FROM " +
-    constantes.ESQUEMA +
-    ".curso_inscripcion";
+  let sql = "SELECT * FROM " + constantes.ESQUEMA + ".curso_inscripcion";
   if (disponibles) {
     sql +=
       " WHERE fecha_fin_inscripcion IS NULL OR fecha_fin_inscripcion >= CURRENT_DATE()";
@@ -122,6 +121,27 @@ function correoHtmlInscripcion(inscripcion, curso) {
   );
 }
 
+function correoHtmlInscripcionAdministrador(inscripcion, curso) {
+  return (
+    "<h2>Inscripción registrada</h2>" +
+    "<p>Se ha registrado una nueva inscripción en el curso <strong>" +
+    escaparHtml(curso.nombre) +
+    "</strong>.</p>" +
+    "<p> Inscripción recibida por parte del alumno " +
+    inscrpcion.nombre +
+    " " +
+    inscripcion.primer_apellido +
+    " " +
+    (inscripcion.segundo_apellido || "") +
+    " con correo electrónico " +
+    inscripcion.correo +
+    " y teléfono " +
+    (inscripcion.telefono || "no proporcionado") +
+    ".</p>" +
+    "<p>Puedes revisar las inscripciones en el portal de gestión</p>"
+  );
+}
+
 async function registrarInscripcion(datos, idempotencyKey) {
   if (!validarInscripcion(datos, idempotencyKey)) {
     throw new Error("Datos de inscripción no válidos");
@@ -132,7 +152,8 @@ async function registrarInscripcion(datos, idempotencyKey) {
   }
   if (
     curso.fecha_fin_inscripcion &&
-    new Date(curso.fecha_fin_inscripcion) < new Date(new Date().toISOString().slice(0, 10))
+    new Date(curso.fecha_fin_inscripcion) <
+      new Date(new Date().toISOString().slice(0, 10))
   ) {
     throw new Error("El plazo de inscripción ha finalizado");
   }
@@ -189,17 +210,23 @@ async function registrarInscripcion(datos, idempotencyKey) {
         conexion.dbConn.escape(resultado.insertId),
     )
   )[0];
-  const administrador = await parametros.obtener_valor("correo_administrador");
+  const administrador = await parametros.obtener_valor("CORREO_ADMINISTRADOR");
   const cuerpo = correoHtmlInscripcion(inscripcion, curso);
-  const correos = [
-    [inscripcion.correo, "Confirmación de inscripción", cuerpo],
-  ];
+  const correos = [[inscripcion.correo, "Confirmación de inscripción", cuerpo]];
   if (administrador && administrador.valor) {
-    correos.push([
-      administrador.valor,
-      "Nueva inscripción en " + curso.nombre,
-      cuerpo,
-    ]);
+    const cuerpoAdministrador = correoHtmlInscripcionAdministrador(
+      inscripcion,
+      curso,
+    );
+    await gestorBaseDatos.actualiza(
+      "INSERT INTO " +
+        constantes.ESQUEMA +
+        ".envio_correo (correo_electronico, asunto, cuerpo, estado) VALUES (" +
+        conexion.dbConn.escape(administrador.valor) +
+        ", 'Confirmación de inscripción', " +
+        conexion.dbConn.escape(cuerpoAdministrador) +
+        ", '0')",
+    );
   }
   for (const correo of correos) {
     await gestorBaseDatos.actualiza(
