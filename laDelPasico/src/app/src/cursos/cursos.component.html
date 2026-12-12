@@ -1,0 +1,38 @@
+<app-componente-menu></app-componente-menu>
+<div class="container my-4">
+  <h2>Cursos y masterclass</h2>
+  @if (cargando) {
+    <p>Cargando cursos...</p>
+  } @else if (error) {
+    <p class="text-danger">No se han podido cargar los cursos.</p>
+  } @else if (cursos.length === 0) {
+    <p>No hay cursos disponibles en este momento.</p>
+  } @else {
+    <div class="list-group">
+      @for (curso of cursos; track curso.nid_curso) {
+        <div class="list-group-item">
+          <h3 class="h5">{{ curso.nombre }}</h3>
+          <span class="badge text-bg-primary">{{ curso.tipo }}</span>
+          <p class="mb-2">{{ curso.descripcion }}</p>
+          @if (curso.fecha_inicio) {
+            <p class="mb-2">Inicio: {{ curso.fecha_inicio | date: 'dd/MM/yyyy' }}</p>
+          }
+          <button class="btn btn-primary" type="button" (click)="seleccionarCurso(curso)">
+            Inscribirme
+          </button>
+        </div>
+      }
+    </div>
+  }
+  @if (mensajeExito) {
+    <div class="alert alert-success mt-3">{{ mensajeExito }}</div>
+  }
+</div>
+
+@if (cursoSeleccionado) {
+  <app-formulario-inscripcion-curso
+    [curso]="cursoSeleccionado"
+    (cancelar)="cerrarFormulario()"
+    (registrada)="inscripcionRegistrada()"
+  ></app-formulario-inscripcion-curso>
+}

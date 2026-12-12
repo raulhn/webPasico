@@ -14,6 +14,7 @@ import { PlateaComponent } from './src/CAES/platea/platea.component';
 import { EventosComponent } from './src/eventos/eventos.component';
 import { ReservasComponent } from './src/reservas/reservas.component';
 import { ConsultaReservaComponent } from './src/consulta-reserva/consulta-reserva.component';
+import { CursosComponent } from './src/cursos/cursos.component';
 
 const routes: Routes = [
   {
@@ -51,6 +52,7 @@ const routes: Routes = [
   { path: 'eventos', component: EventosComponent },
   { path: 'reservas/:idEvento', component: ReservasComponent },
   { path: 'consulta_reserva', component: ConsultaReservaComponent },
+  { path: 'cursos', component: CursosComponent },
   { path: 'patio_butacas', component: PatioButacasComponent },
   { path: 'platea', component: PlateaComponent },
 ];

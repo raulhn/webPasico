@@ -36,6 +36,7 @@ const servletEvaluacionMatricula = require("./servlets/servlet_evaluacion_matric
 const servletAgendaEvento = require("./servlets/servlet_agenda_evento.js");
 const servletGrupos = require("./servlets/servlet_grupos.js");
 const servletReservasAuditorio = require("./servlets/servlet_reservas_auditorio.js");
+const servletCursosInscripciones = require("./servlets/servlet_cursos_inscripciones.js");
 
 // Tablon Anuncios //
 const servletTablonAnuncios = require("./servlets/servlet_tablon_anuncios.js");
@@ -244,6 +245,14 @@ app.get(
 );
 app.post("/registrar_reserva_auditorio", servletReservasAuditorio.registrarReserva);
 app.get("/consultar_reserva_auditorio/:id_reserva", servletReservasAuditorio.consultarReserva);
+app.get(
+  "/obtener_cursos_inscripcion",
+  servletCursosInscripciones.obtenerCursos,
+);
+app.post(
+  "/registrar_inscripcion_curso",
+  servletCursosInscripciones.registrarInscripcion,
+);
 ///////////////////////////////////////////////
 // Peticiones que requieren inicio de sesión //
 ///////////////////////////////////////////////
@@ -280,6 +289,14 @@ app.get("/obtener_trimestres", servletTrimestre.obtenerTrimestres);
 
 // Cursos //
 app.get("/obtener_cursos", servletCurso.obtenerCursos);
+app.post(
+  "/registrar_curso_inscripcion",
+  servletCursosInscripciones.registrarCurso,
+);
+app.get(
+  "/obtener_inscripciones_curso",
+  servletCursosInscripciones.obtenerInscripciones,
+);
 
 // Eventos //
 app.post(

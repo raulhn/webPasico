@@ -5,6 +5,7 @@ import { MdFactCheck } from "react-icons/md";
 import { MdGroups } from "react-icons/md";
 import { MdEventSeat } from "react-icons/md";
 import { MdEventNote } from "react-icons/md";
+import { MdSchool } from "react-icons/md";
 import { EnlaceDiv } from "./componentes/ComponentesUI/ComponentesUI";
 import * as Constantes from "./config/Constantes";
 import Cabecera from "./componentes/Cabecera/Cabecera";
@@ -87,22 +88,44 @@ function App() {
           )}
         />
         {comprobarRoles(["ADMINISTRADOR"]) && (
-          <EnlaceDiv
-            onClick={() => navigate(Constantes.URL_SUBPATH + `/eventos_auditorio`)}
-            contenido={() => (
-              <div
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  flexDirection: "column",
-                  width: "80px",
-                }}
-              >
-                <MdEventSeat size={40} />
-                <span>Auditorio</span>
-              </div>
-            )}
-          />
+          <>
+            <EnlaceDiv
+              onClick={() =>
+                navigate(Constantes.URL_SUBPATH + `/eventos_auditorio`)
+              }
+              contenido={() => (
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    flexDirection: "column",
+                    width: "80px",
+                  }}
+                >
+                  <MdEventSeat size={40} />
+                  <span>Auditorio</span>
+                </div>
+              )}
+            />
+            <EnlaceDiv
+              onClick={() =>
+                navigate(Constantes.URL_SUBPATH + `/cursos_inscripciones`)
+              }
+              contenido={() => (
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    flexDirection: "column",
+                    width: "80px",
+                  }}
+                >
+                  <MdSchool size={40} />
+                  <span>Cursos</span>
+                </div>
+              )}
+            />
+          </>
         )}
       </div>
     </>

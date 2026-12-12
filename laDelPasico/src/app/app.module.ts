@@ -57,6 +57,8 @@ import { EditarComponenteCardComponent } from './src/editar_componente/editar-co
 
 import { AppDataTableComponent } from './src/componentes-UI/app-datatable/appdatatable.component';
 import { EventosComponent } from './src/eventos/eventos.component';
+import { CursosComponent } from './src/cursos/cursos.component';
+import { FormularioInscripcionCursoComponent } from './src/cursos/formulario-inscripcion-curso.component';
 
 @NgModule({
   declarations: [
@@ -97,6 +99,8 @@ import { EventosComponent } from './src/eventos/eventos.component';
     EditarComponenteCardComponent,
     AppDataTableComponent,
     EventosComponent,
+    CursosComponent,
+    FormularioInscripcionCursoComponent,
   ],
   bootstrap: [AppComponent],
   imports: [

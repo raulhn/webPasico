@@ -28,6 +28,7 @@ import ReservasAuditorio from "./componentes/Auditorio/Reservas/Reservas.jsx";
 
 import { URL_SUBPATH } from "./config/Constantes";
 import Agenda from "./componentes/ComponenteCalendario/Agenda/Agenda.jsx";
+import CursosInscripciones from "./componentes/CursosInscripciones/CursosInscripciones.jsx";
 
 createRoot(document.getElementById("root")).render(
   <UsuarioProvider>
@@ -115,6 +116,10 @@ createRoot(document.getElementById("root")).render(
         <Route
           path={URL_SUBPATH + "/asistenciasAsignatura"}
           element={<AsistenciaAsignatura />}
+        />
+        <Route
+          path={URL_SUBPATH + "/cursos_inscripciones"}
+          element={<CursosInscripciones />}
         />
       </Routes>
     </BrowserRouter>
