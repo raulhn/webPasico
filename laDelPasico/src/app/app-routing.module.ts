@@ -15,6 +15,7 @@ import { EventosComponent } from './src/eventos/eventos.component';
 import { ReservasComponent } from './src/reservas/reservas.component';
 import { ConsultaReservaComponent } from './src/consulta-reserva/consulta-reserva.component';
 import { CursosComponent } from './src/cursos/cursos.component';
+import { FormularioInscripcionCursoComponent } from './src/cursos/formulario-inscripcion-curso.component';
 
 const routes: Routes = [
   {
@@ -52,6 +53,10 @@ const routes: Routes = [
   { path: 'eventos', component: EventosComponent },
   { path: 'reservas/:idEvento', component: ReservasComponent },
   { path: 'consulta_reserva', component: ConsultaReservaComponent },
+  {
+    path: 'cursos/inscripcion/:idCurso',
+    component: FormularioInscripcionCursoComponent,
+  },
   { path: 'cursos', component: CursosComponent },
   { path: 'patio_butacas', component: PatioButacasComponent },
   { path: 'platea', component: PlateaComponent },

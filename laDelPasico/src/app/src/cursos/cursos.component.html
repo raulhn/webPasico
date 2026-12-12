@@ -17,22 +17,14 @@
           @if (curso.fecha_inicio) {
             <p class="mb-2">Inicio: {{ curso.fecha_inicio | date: 'dd/MM/yyyy' }}</p>
           }
-          <button class="btn btn-primary" type="button" (click)="seleccionarCurso(curso)">
+          <a
+            class="btn btn-primary"
+            [routerLink]="['/cursos/inscripcion', curso.nid_curso]"
+          >
             Inscribirme
-          </button>
+          </a>
         </div>
       }
     </div>
   }
-  @if (mensajeExito) {
-    <div class="alert alert-success mt-3">{{ mensajeExito }}</div>
-  }
 </div>
-
-@if (cursoSeleccionado) {
-  <app-formulario-inscripcion-curso
-    [curso]="cursoSeleccionado"
-    (cancelar)="cerrarFormulario()"
-    (registrada)="inscripcionRegistrada()"
-  ></app-formulario-inscripcion-curso>
-}
