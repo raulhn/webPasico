@@ -128,7 +128,7 @@ function correoHtmlInscripcionAdministrador(inscripcion, curso) {
     escaparHtml(curso.nombre) +
     "</strong>.</p>" +
     "<p> Inscripción recibida por parte del alumno " +
-    inscrpcion.nombre +
+    inscripcion.nombre +
     " " +
     inscripcion.primer_apellido +
     " " +
