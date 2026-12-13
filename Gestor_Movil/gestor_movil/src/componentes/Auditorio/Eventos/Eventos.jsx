@@ -39,6 +39,7 @@ export default function Eventos() {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
+            flexDirection: "column",
             gap: "20px",
           }}
         >
