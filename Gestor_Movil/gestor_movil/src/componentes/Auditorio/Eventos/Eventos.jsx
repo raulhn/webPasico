@@ -38,6 +38,7 @@ export default function Eventos() {
           style={{
             display: "flex",
             justifyContent: "flex-start",
+            alignItems: "flex-start",
             flexDirection: "column",
             gap: "20px",
           }}
