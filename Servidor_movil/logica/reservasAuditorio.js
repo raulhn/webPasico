@@ -118,8 +118,8 @@ async function crearReserva(datos, asientos, idempotencyKey) {
       const reserva = await query(
         connection,
         `INSERT INTO ${esquema}.reservas
-          (id_evento, nombre, primer_apellido, segundo_apellido, telefono, email)
-         VALUES (?, ?, ?, ?, ?, ?)`,
+          (id_evento, nombre, primer_apellido, segundo_apellido, telefono, email, tipo, estado)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
         [
           datos.id_evento,
           datos.nombre,
@@ -127,6 +127,8 @@ async function crearReserva(datos, asientos, idempotencyKey) {
           datos.segundo_apellido || null,
           datos.telefono || null,
           datos.email,
+          datos.tipo || "ONLINE",
+          datos.estado || "PENDIENTE",
         ],
       );
       for (const asiento of asientos) {
@@ -136,7 +138,10 @@ async function crearReserva(datos, asientos, idempotencyKey) {
           [reserva.insertId, asiento.num_asiento, asiento.tipo],
         );
       }
-      const respuesta = { id_reserva: reserva.insertId, estado: "PENDIENTE" };
+      const respuesta = {
+        id_reserva: reserva.insertId,
+        estado: datos.estado || "PENDIENTE",
+      };
       if (idempotencyKey) {
         await query(
           connection,
@@ -176,7 +181,7 @@ async function obtenerReservas(idEvento) {
   const reservas = await query(
     conexion.pool,
     `SELECT r.id_reserva, r.id_evento, r.nombre, r.primer_apellido,
-            r.segundo_apellido, r.telefono, r.email, r.estado,
+            r.segundo_apellido, r.telefono, r.email, r.tipo, r.estado,
             r.fecha_creacion, r.fecha_actualizacion
        FROM ${esquema}.reservas r
       WHERE r.id_evento = ?

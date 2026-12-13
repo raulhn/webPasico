@@ -25,6 +25,7 @@ import ConfiguracionImpresion from "./componentes/Banda/ConfiguracionImpresion/C
 import Eventos from "./componentes/Auditorio/Eventos/Eventos.jsx";
 import RegistrarEvento from "./componentes/Auditorio/RegistrarEvento/RegistrarEvento.jsx";
 import ReservasAuditorio from "./componentes/Auditorio/Reservas/Reservas.jsx";
+import RegistrarReserva from "./componentes/Auditorio/RegistrarReserva/RegistrarReserva.jsx";
 
 import { URL_SUBPATH } from "./config/Constantes";
 import Agenda from "./componentes/ComponenteCalendario/Agenda/Agenda.jsx";
@@ -112,6 +113,10 @@ createRoot(document.getElementById("root")).render(
         <Route
           path={URL_SUBPATH + "/reservas_auditorio/:idEvento"}
           element={<ReservasAuditorio />}
+        />
+        <Route
+          path={URL_SUBPATH + "/registrar_reserva_presencial/:idEvento"}
+          element={<RegistrarReserva />}
         />
         <Route
           path={URL_SUBPATH + "/asistenciasAsignatura"}

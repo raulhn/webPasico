@@ -1,4 +1,4 @@
-import { peticionServicio } from "./ServiceComun";
+import { descargarArchivo, peticionServicio } from "./ServiceComun";
 import * as Constantes from "../config/Constantes.js";
 
 export function obtenerReservas(idEvento) {
@@ -24,5 +24,21 @@ export function cancelarReserva(idReserva) {
     "POST",
     Constantes.URL_SERVICIO_MOVIL + "cancelar_reserva_auditorio",
     { id_reserva: idReserva },
+  );
+}
+
+export function registrarReservaPresencial(datos) {
+  return peticionServicio(
+    "POST",
+    Constantes.URL_SERVICIO_MOVIL + "registrar_reserva_presencial_auditorio",
+    datos,
+  );
+}
+
+export function descargarEntrada(idReserva) {
+  return descargarArchivo(
+    Constantes.URL_SERVICIO_MOVIL +
+      "descargar_entrada_auditorio/" +
+      encodeURIComponent(idReserva),
   );
 }

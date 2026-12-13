@@ -2,13 +2,11 @@ export function peticionServicio(metodo, url, body) {
   return new Promise((resolve, reject) => {
     let parametros;
     if (metodo === "GET") {
-      {
-        parametros = {
-          method: metodo,
-          headers: { "Content-Type": "application/json" },
-          credentials: "include",
-        };
-      }
+      parametros = {
+        method: metodo,
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+      };
     } else {
       parametros = {
         method: metodo,
@@ -33,4 +31,16 @@ export function peticionServicio(metodo, url, body) {
         reject(error);
       });
   });
+}
+
+export async function descargarArchivo(url) {
+  const response = await fetch(url, {
+    method: "GET",
+    credentials: "include",
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({}));
+    throw new Error(data.mensaje || "No se ha podido descargar el archivo");
+  }
+  return response.blob();
 }

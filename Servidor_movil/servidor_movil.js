@@ -340,6 +340,14 @@ app.get(
   servletReservasAuditorio.obtenerReservas,
 );
 app.post(
+  "/registrar_reserva_presencial_auditorio",
+  servletReservasAuditorio.registrarReservaPresencial,
+);
+app.get(
+  "/descargar_entrada_auditorio/:id_reserva",
+  servletReservasAuditorio.descargarEntrada,
+);
+app.post(
   "/confirmar_reserva_auditorio",
   servletReservasAuditorio.confirmarReserva,
 );

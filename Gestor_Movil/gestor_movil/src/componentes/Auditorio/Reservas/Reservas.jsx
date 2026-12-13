@@ -1,5 +1,7 @@
 import { useContext, useMemo, useState } from "react";
-import { useParams } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
+import { URL_SUBPATH } from "../../../config/Constantes";
+import * as ServiceReservas from "../../../services/ServiceReservasAuditorio";
 import Cabecera from "../../Cabecera/Cabecera";
 import {
   Boton,
@@ -21,6 +23,7 @@ function removeAccents(text) {
 
 export default function Reservas() {
   const { idEvento } = useParams();
+  const navigate = useNavigate();
   const { comprobarRoles } = useContext(UsuarioContext);
   const { reservas, loading, error, confirmar, cancelar } =
     useReservasAuditorio(idEvento);
@@ -29,6 +32,7 @@ export default function Reservas() {
   const [filtroNombre, setFiltroNombre] = useState("");
   const [filtroEmail, setFiltroEmail] = useState("");
   const [filtroEstado, setFiltroEstado] = useState("");
+  const [mensajeDescarga, setMensajeDescarga] = useState(null);
 
   const reservasFiltradas = useMemo(() => {
     const nombre = filtroNombre.trim().toLocaleLowerCase();
@@ -73,11 +77,29 @@ export default function Reservas() {
     }
   }
 
+  async function descargarEntrada(idReserva) {
+    try {
+      const blob = await ServiceReservas.descargarEntrada(idReserva);
+      const url = URL.createObjectURL(blob);
+      const enlace = document.createElement("a");
+      enlace.href = url;
+      enlace.download = `entrada_${idReserva}.pdf`;
+      enlace.click();
+      URL.revokeObjectURL(url);
+    } catch (e) {
+      setMensajeDescarga(e.message || "No se ha podido descargar la entrada");
+    }
+  }
+
   return (
     <>
       <Cabecera />
       <div style={{ padding: "30px" }}>
         <h1>Reservas del evento</h1>
+        <Boton
+          texto="Registrar reserva presencial"
+          onClick={() => navigate(`${URL_SUBPATH}/registrar_reserva_presencial/${idEvento}`)}
+        />
         <div
           style={{
             display: "flex",
@@ -133,7 +155,7 @@ export default function Reservas() {
               - {r.estado}
             </p>
             <p>
-              {r.email} {r.telefono}
+              {r.tipo === "PRESENCIAL" ? "Reserva presencial" : r.email} {r.telefono}
             </p>
             <div>
               Asientos:
@@ -150,6 +172,9 @@ export default function Reservas() {
               </ul>
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+              {r.estado === "CONFIRMADA" && (
+                <Boton texto="Descargar entrada" onClick={() => descargarEntrada(r.id_reserva)} />
+              )}
               {r.estado === "PENDIENTE" && (
                 <Boton
                   texto="Confirmar"
@@ -180,9 +205,12 @@ export default function Reservas() {
         accionCancelar={() => setPendiente(null)}
       />
       <ModalAviso
-        visible={mensajeError !== null}
-        setVisible={() => setMensajeError(null)}
-        mensaje={mensajeError}
+        visible={mensajeError !== null || mensajeDescarga !== null}
+        setVisible={() => {
+          setMensajeError(null);
+          setMensajeDescarga(null);
+        }}
+        mensaje={mensajeError || mensajeDescarga}
         textBoton="Aceptar"
       />
     </>

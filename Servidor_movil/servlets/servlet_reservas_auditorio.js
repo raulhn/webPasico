@@ -2,6 +2,7 @@ const gestor = require("../logica/reservasAuditorio.js");
 const servletComun = require("./servlet_comun.js");
 const constantes = require("../constantes.js");
 const entradas = require("../logica/entradasAuditorio.js");
+const parametros = require("../logica/parametros.js");
 
 const TIPOS_ASIENTO = ["PATIO", "PLATEA", "PLATEA_LAT_IZQ", "PLATEA_LAT_DER"];
 const REGEX_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -114,6 +115,7 @@ async function registrarReserva(req, res) {
       res.status(422).send({ error: true, mensaje: errorValidacion });
       return;
     }
+
     const respuesta = await gestor.crearReserva(
       req.body,
       req.body.asientos,
@@ -128,6 +130,36 @@ async function registrarReserva(req, res) {
       error: false,
       reserva: { id_reserva: respuesta.id_reserva, estado: respuesta.estado },
     });
+  } catch (error) {
+    responderError(res, error);
+  }
+}
+
+async function registrarReservaPresencial(req, res) {
+  try {
+    if (!(await comprobarAdministrador(req, res))) return;
+    const errorValidacion = validarReservaPresencial(req.body);
+    if (errorValidacion) {
+      res.status(422).send({ error: true, mensaje: errorValidacion });
+      return;
+    }
+    const emailAdministrador = await parametros.obtener_valor(
+      "EMAIL_ADMINISTRADOR_CAES",
+    );
+    if (!emailAdministrador || !emailAdministrador.valor) {
+      throw new Error("No se ha configurado el email del administrador");
+    }
+    const respuesta = await gestor.crearReserva(
+      {
+        ...req.body,
+        email: emailAdministrador.valor,
+        tipo: "PRESENCIAL",
+        estado: "CONFIRMADA",
+      },
+      req.body.asientos,
+      null,
+    );
+    res.status(201).send({ error: false, reserva: respuesta });
   } catch (error) {
     responderError(res, error);
   }
@@ -241,6 +273,7 @@ async function validarEntrada(req, res) {
         .send({ error: true, mensaje: "Datos de entrada incompletos" });
       return;
     }
+
     res.send({
       error: false,
       validacion: await gestor.validarEntrada(
@@ -253,10 +286,64 @@ async function validarEntrada(req, res) {
   }
 }
 
+async function descargarEntrada(req, res) {
+  try {
+    if (!(await comprobarAdministrador(req, res))) return;
+    const reserva = await gestor.obtenerReserva(req.params.id_reserva, null);
+    if (reserva.estado !== "CONFIRMADA") {
+      res.status(422).send({
+        error: true,
+        mensaje: "Solo se pueden descargar entradas confirmadas",
+      });
+      return;
+    }
+    const pdf = await entradas.generarEntradaPdf(reserva);
+    res.set({
+      "Content-Type": "application/pdf",
+      "Content-Disposition": `attachment; filename="entrada_${reserva.id_reserva}.pdf"`,
+    });
+    res.send(pdf);
+  } catch (error) {
+    responderError(res, error);
+  }
+}
+
+function validarReservaPresencial(body) {
+  const { id_evento, nombre, primer_apellido, asientos, telefono } = body;
+  if (!id_evento || !nombre || !primer_apellido) {
+    return "Datos de reserva incompletos";
+  }
+  if (nombre.length > 50 || primer_apellido.length > 50) {
+    return "Nombre o apellido demasiado largo";
+  }
+  if (telefono && String(telefono).length > 15) return "Teléfono no válido";
+  if (!Array.isArray(asientos) || asientos.length === 0) {
+    return "Debe seleccionar al menos un asiento";
+  }
+  if (asientos.length > MAX_ASIENTOS) {
+    return `No se pueden reservar más de ${MAX_ASIENTOS} asientos`;
+  }
+  const vistos = new Set();
+  for (const asiento of asientos) {
+    if (
+      !TIPOS_ASIENTO.includes(asiento.tipo) ||
+      !Number.isInteger(asiento.num_asiento) ||
+      asiento.num_asiento <= 0
+    ) {
+      return "Asiento no válido";
+    }
+    const clave = `${asiento.tipo}-${asiento.num_asiento}`;
+    if (vistos.has(clave)) return "Asiento duplicado en la reserva";
+    vistos.add(clave);
+  }
+  return null;
+}
+
 module.exports = {
   obtenerEventos,
   obtenerEvento,
   registrarReserva,
+  registrarReservaPresencial,
   consultarReserva,
   registrarEvento,
   obtenerTodosLosEventos,
@@ -264,4 +351,5 @@ module.exports = {
   confirmarReserva,
   cancelarReserva,
   validarEntrada,
+  descargarEntrada,
 };
