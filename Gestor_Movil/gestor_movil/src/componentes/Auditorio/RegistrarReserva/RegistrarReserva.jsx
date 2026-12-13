@@ -200,7 +200,9 @@ export default function RegistrarReserva() {
                     setTexto={(valor) => setDatos({ ...datos, [campo]: valor })}
                     width="100%"
                     maxLength={campo === "telefono" ? 15 : 30}
-                    required={campo !== "segundo_apellido"}
+                    required={
+                      campo !== "segundo_apellido" && campo !== "telefono"
+                    }
                   />
                 </label>
               ))}
