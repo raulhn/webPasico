@@ -193,7 +193,7 @@ export default function RegistrarReserva() {
               ].map(([campo, etiqueta]) => (
                 <label key={campo}>
                   {etiqueta}
-                  {campo !== "segundo_apellido" && " *"}
+                  {campo !== "segundo_apellido" && campo !== "telefono" && " *"}
 
                   <EntradaTexto
                     valorDefecto={datos[campo]}
