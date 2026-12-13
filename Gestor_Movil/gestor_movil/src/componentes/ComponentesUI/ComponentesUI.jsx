@@ -11,6 +11,8 @@ export function EntradaTexto({
   width = "150px",
   height = "30px",
   placeholder = "",
+  maxLength = null,
+  required = false,
 }) {
   const [valor, setValor] = useState(valorDefecto);
 
@@ -18,19 +20,38 @@ export function EntradaTexto({
     setValor(valorDefecto);
   }, [valorDefecto]);
 
-  return (
-    <input
-      className={"entrada-texto"}
-      style={{ width: width, height: height }}
-      value={valor}
-      onChange={(e) => {
-        setValor(e.target.value);
-        setTexto(e.target.value);
-      }}
-      type={secure ? "password" : "text"}
-      placeholder={placeholder}
-    />
-  );
+  if (maxLength !== null && typeof maxLength !== "number") {
+    return (
+      <input
+        className={"entrada-texto"}
+        style={{ width: width, height: height }}
+        value={valor}
+        onChange={(e) => {
+          setValor(e.target.value);
+          setTexto(e.target.value);
+        }}
+        type={secure ? "password" : "text"}
+        placeholder={placeholder}
+        maxLength={maxLength}
+        required={required}
+      />
+    );
+  } else {
+    return (
+      <input
+        className={"entrada-texto"}
+        style={{ width: width, height: height }}
+        value={valor}
+        onChange={(e) => {
+          setValor(e.target.value);
+          setTexto(e.target.value);
+        }}
+        type={secure ? "password" : "text"}
+        placeholder={placeholder}
+        required={required}
+      />
+    );
+  }
 }
 
 export function Boton({

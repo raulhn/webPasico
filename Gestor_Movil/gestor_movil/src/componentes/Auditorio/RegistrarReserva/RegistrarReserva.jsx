@@ -1,7 +1,11 @@
 import { useContext, useEffect, useMemo, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import Cabecera from "../../Cabecera/Cabecera";
-import { Boton, ModalAviso } from "../../ComponentesUI/ComponentesUI";
+import {
+  Boton,
+  ModalAviso,
+  EntradaTexto,
+} from "../../ComponentesUI/ComponentesUI";
 import { UsuarioContext } from "../../../contexto/UsuarioContext";
 import { URL_SUBPATH } from "../../../config/Constantes";
 import * as ServiceEventos from "../../../services/ServiceEventosAuditorio";
@@ -190,13 +194,13 @@ export default function RegistrarReserva() {
                 <label key={campo}>
                   {etiqueta}
                   {campo !== "segundo_apellido" && " *"}
-                  <input
+
+                  <EntradaTexto
+                    valorDefecto={datos[campo]}
+                    setTexto={(valor) => setDatos({ ...datos, [campo]: valor })}
+                    width="100%"
+                    maxLength={campo === "telefono" ? 15 : 30}
                     required={campo !== "segundo_apellido"}
-                    maxLength={campo === "telefono" ? 15 : 50}
-                    value={datos[campo]}
-                    onChange={(e) =>
-                      setDatos({ ...datos, [campo]: e.target.value })
-                    }
                   />
                 </label>
               ))}

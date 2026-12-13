@@ -34,26 +34,35 @@ export default function Eventos() {
       <Cabecera />
       <div style={{ padding: "30px", gap: "10px" }}>
         <h1>Eventos del auditorio</h1>
-        <Boton
-          texto="Registrar evento"
-          onClick={() => navigate(URL_SUBPATH + "/registrar_evento")}
-        />
-        {loading && <p>Cargando...</p>}
-        {error && <p>Error: {error}</p>}
-        {!loading && !error && (
-          <DataTable
-            cabeceras={["Evento", "Fecha", "Asientos reservados"]}
-            datos={eventos.map((e) => [
-              e.id_evento,
-              e.nombre,
-              formatearFechaEspana(e.fecha),
-              e.asientos_reservados,
-            ])}
-            accion={(idEvento) =>
-              navigate(`${URL_SUBPATH}/reservas_auditorio/${idEvento}`)
-            }
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "center",
+            gap: "20px",
+          }}
+        >
+          <Boton
+            texto="Registrar evento"
+            onClick={() => navigate(URL_SUBPATH + "/registrar_evento")}
           />
-        )}
+          {loading && <p>Cargando...</p>}
+          {error && <p>Error: {error}</p>}
+          {!loading && !error && (
+            <DataTable
+              cabeceras={["Evento", "Fecha", "Asientos reservados"]}
+              datos={eventos.map((e) => [
+                e.id_evento,
+                e.nombre,
+                formatearFechaEspana(e.fecha),
+                e.asientos_reservados,
+              ])}
+              accion={(idEvento) =>
+                navigate(`${URL_SUBPATH}/reservas_auditorio/${idEvento}`)
+              }
+            />
+          )}
+        </div>
       </div>
     </>
   );
