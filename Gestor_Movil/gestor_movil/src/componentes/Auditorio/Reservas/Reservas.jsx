@@ -94,11 +94,13 @@ export default function Reservas() {
   return (
     <>
       <Cabecera />
-      <div style={{ padding: "30px" }}>
+      <div style={{ padding: "80px" }}>
         <h1>Reservas del evento</h1>
         <Boton
           texto="Registrar reserva presencial"
-          onClick={() => navigate(`${URL_SUBPATH}/registrar_reserva_presencial/${idEvento}`)}
+          onClick={() =>
+            navigate(`${URL_SUBPATH}/registrar_reserva_presencial/${idEvento}`)
+          }
         />
         <div
           style={{
@@ -155,7 +157,8 @@ export default function Reservas() {
               - {r.estado}
             </p>
             <p>
-              {r.tipo === "PRESENCIAL" ? "Reserva presencial" : r.email} {r.telefono}
+              {r.tipo === "PRESENCIAL" ? "Reserva presencial" : r.email}{" "}
+              {r.telefono}
             </p>
             <div>
               Asientos:
@@ -173,7 +176,10 @@ export default function Reservas() {
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               {r.estado === "CONFIRMADA" && (
-                <Boton texto="Descargar entrada" onClick={() => descargarEntrada(r.id_reserva)} />
+                <Boton
+                  texto="Descargar entrada"
+                  onClick={() => descargarEntrada(r.id_reserva)}
+                />
               )}
               {r.estado === "PENDIENTE" && (
                 <Boton
