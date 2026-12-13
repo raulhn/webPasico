@@ -904,9 +904,7 @@ async function obtenerEvaluacionMatricula(
         "y nidMatriculaAsignatura:",
         nidMatriculaAsignatura,
       );
-      throw new Error(
-        "No se encontró la evaluación matricula para los parámetros proporcionados",
-      );
+      return null;
     }
   } catch (error) {
     console.error("Error al obtener la evaluacion matricula:", error);
