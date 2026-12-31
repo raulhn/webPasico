@@ -1,39 +1,26 @@
-
-<div class="container">
-
-
-  @if (bCargadas_canciones) {
-    <div>
-      @for (cancion of canciones; track cancion) {
-        <div>
-          <div class="row">
-            <div class="col"  [id]="cancion[0]['nid_cancion_eu']"  [class]="obtener_clase(cancion[0]['nid_cancion_eu'])">
-              @if (cancion[0]) {
-                <div  class="card mt-3 p-1 " >
-                  {{cancion[0]['titulo']}}
-                  <div [class]="obtener_clase_contador(cancion[0]['nid_cancion_eu'])" [id]="'contador_' + cancion[0]['nid_cancion_eu']" >
-                    0
-                  </div>
-                </div>
-              }
-            </div>
-            <div class="col"   [id]="cancion[1]['nid_cancion_eu']"  [class]="obtener_clase(cancion[1]['nid_cancion_eu'])">
-              @if (cancion[1]) {
-                <div  class="card mt-3 p-1"  >
-                  {{cancion[1]['titulo']}}
-                  <div [class]="obtener_clase_contador(cancion[1]['nid_cancion_eu'])" [id]="'contador_' + cancion[1]['nid_cancion_eu']">
-                    0
-                  </div>
-                </div>
-              }
-            </div>
-          </div>
-        </div>
-      }
-    </div>
+<section class="ranking mt-4">
+  <h2>Resultados</h2>
+  @if (error) {
+    <div class="alert alert-danger" role="alert">{{ error }}</div>
   }
-
-  <div class="m-1 p-1">
-    <button (click)="actualizar_votos()"  class="btn btn-primary mb-3 " type="button"> Actualizar </button>
-  </div>
-</div>
+  @if (mostrado && canciones.length === 0) {
+    <p>No hay resultados disponibles para este pase.</p>
+  } @else {
+    <ol class="list-unstyled">
+      @for (cancion of canciones; track cancion.nid_cancion) {
+        <li #fila class="ranking-fila card mb-2 p-3" [attr.data-cancion]="cancion.nid_cancion">
+          <span>{{ cancion.titulo }}</span>
+          @if (mostrado) {
+            <strong>{{ cancion.puntos }} puntos</strong>
+            @if (cancion.ganadora) {
+              <span class="badge text-bg-success">Ganadora</span>
+            }
+          }
+        </li>
+      }
+    </ol>
+  }
+  @if (!mostrado) {
+    <button class="btn btn-primary" type="button" [disabled]="cargando" (click)="mostrarResultados()">Mostrar ranking</button>
+  }
+</section>

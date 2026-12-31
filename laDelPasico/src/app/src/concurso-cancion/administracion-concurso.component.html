@@ -1,0 +1,88 @@
+<div class="container py-4">
+  <h1>Administración del concurso</h1>
+  @if (comprobando) {
+    <p>Comprobando sesión...</p>
+  } @else if (!autorizado) {
+    <p>Esta sección requiere una sesión de administrador. <a routerLink="/login">Iniciar sesión</a></p>
+  } @else {
+    @if (error) {
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+    }
+    <h2>Concursos</h2>
+    <form (ngSubmit)="crearConcurso()" class="d-flex gap-2 mb-3">
+      <label class="visually-hidden" for="nombre-concurso">Nombre del concurso</label>
+      <input id="nombre-concurso" class="form-control" name="nombreConcurso" [(ngModel)]="nombreConcurso" maxlength="300" placeholder="Nombre del concurso" required>
+      <button class="btn btn-primary" type="submit" [disabled]="ocupado || cargandoDatos">Crear concurso</button>
+    </form>
+    <label for="concurso-admin" class="form-label">Concurso</label>
+    <select id="concurso-admin" class="form-select mb-4" [(ngModel)]="concurso" (ngModelChange)="recargar()" [disabled]="ocupado || cargandoDatos">
+      <option [ngValue]="null">Selecciona un concurso</option>
+      @for (item of concursos; track item.nid_concurso) {
+        <option [ngValue]="item.nid_concurso">{{ item.nombre }}</option>
+      }
+    </select>
+
+    @if (concurso) {
+      <h2>Pases</h2>
+      <form (ngSubmit)="crearPase()" class="d-flex gap-2 mb-3">
+        <label class="visually-hidden" for="nombre-pase">Nombre del pase</label>
+        <input id="nombre-pase" class="form-control" name="nombrePase" [(ngModel)]="nombrePase" maxlength="300" placeholder="Nombre del pase" required>
+        <button class="btn btn-primary" type="submit" [disabled]="ocupado || cargandoDatos">Crear pase</button>
+      </form>
+      <ul class="list-group mb-4">
+        @for (pase of pases; track pase.nid_pase) {
+          <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+            <span>{{ pase.nombre }} ({{ pase.estado }})</span>
+            @if (pase.estado === 'pendiente') {
+              <button class="btn btn-outline-success" type="button" [disabled]="ocupado || canciones.length < 3" (click)="cambiarEstado(pase, 'abrir')">Abrir</button>
+            } @else if (pase.estado === 'abierta') {
+              <button class="btn btn-outline-danger" type="button" [disabled]="ocupado" (click)="cambiarEstado(pase, 'cerrar')">Cerrar</button>
+            }
+          </li>
+        }
+      </ul>
+
+      <h2>Canciones del concurso</h2>
+      @if (!editable) {
+        <p>Las canciones no pueden modificarse porque la votación ya ha comenzado.</p>
+      } @else {
+        <form (ngSubmit)="crearCancion()" class="d-flex gap-2 mb-3">
+          <label class="visually-hidden" for="titulo-cancion">Título de la canción</label>
+          <input id="titulo-cancion" class="form-control" name="tituloCancion" [(ngModel)]="tituloCancion" maxlength="300" placeholder="Título de la canción" required>
+          <button class="btn btn-primary" type="submit" [disabled]="ocupado">Registrar canción</button>
+        </form>
+        <div class="d-flex gap-2 mb-3">
+          <label class="visually-hidden" for="cancion-asociar">Canción existente</label>
+          <select id="cancion-asociar" class="form-select" [(ngModel)]="cancion">
+            <option [ngValue]="null">Selecciona una canción existente</option>
+            @for (item of disponibles; track item.nid_cancion) {
+              <option [ngValue]="item.nid_cancion">{{ item.titulo }}</option>
+            }
+          </select>
+          <button class="btn btn-outline-primary" type="button" [disabled]="ocupado || !cancion" (click)="asociar()">Asociar</button>
+        </div>
+      }
+      <ul class="list-group mb-4">
+        @for (item of canciones; track item.nid_cancion) {
+          <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+            {{ item.titulo }}
+            @if (editable) {
+              <button class="btn btn-outline-secondary" type="button" [disabled]="ocupado" (click)="desasociar(item)">Desasociar</button>
+            }
+          </li>
+        }
+      </ul>
+    }
+
+    <h2>Catálogo de canciones</h2>
+    <p>Solo pueden eliminarse canciones que no estén asociadas a ningún concurso.</p>
+    <ul class="list-group">
+      @for (item of catalogo; track item.nid_cancion) {
+        <li class="list-group-item d-flex justify-content-between align-items-center gap-2">
+          {{ item.titulo }}
+          <button class="btn btn-outline-danger" type="button" [disabled]="ocupado || cargandoDatos" (click)="eliminar(item)">Eliminar</button>
+        </li>
+      }
+    </ul>
+  }
+</div>

@@ -59,6 +59,8 @@ import { AppDataTableComponent } from './src/componentes-UI/app-datatable/appdat
 import { EventosComponent } from './src/eventos/eventos.component';
 import { CursosComponent } from './src/cursos/cursos.component';
 import { FormularioInscripcionCursoComponent } from './src/cursos/formulario-inscripcion-curso.component';
+import { ConcursoCancionComponent } from './src/concurso-cancion/concurso-cancion.component';
+import { AdministracionConcursoComponent } from './src/concurso-cancion/administracion-concurso.component';
 
 @NgModule({
   declarations: [
@@ -101,6 +103,8 @@ import { FormularioInscripcionCursoComponent } from './src/cursos/formulario-ins
     EventosComponent,
     CursosComponent,
     FormularioInscripcionCursoComponent,
+    ConcursoCancionComponent,
+    AdministracionConcursoComponent,
   ],
   bootstrap: [AppComponent],
   imports: [

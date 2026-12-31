@@ -1,52 +1,14 @@
-
-body {
-  font-family: sans-serif;
+.ranking-fila {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  transition: transform 1s ease-in-out;
 }
 
-input {
-  border:1px solid #ccc;
-  padding:10px;
-  color:#444;
-  font-size:15px;
+@media (prefers-reduced-motion: reduce) {
+  .ranking-fila {
+    transition: none;
+  }
 }
-
-
-
-.pushdown {
-   transform: translate(0, 100%);
-   transition-duration: 1s;
-   transition-timing-function: ease-in-out;
-   transition-property: transform;
-}
-
-.aumentar
-{
-    transform: scale(3);
-    transition-timing-function: ease-in-out;
-    transition-property: transform;
-}
-
-.disminuir
-{
-    transform: scale(3);
-    transition-timing-function: ease-in-out;
-    transition-property: transform;
-    animation-delay: 1s;
-}
-
-@property --num {
-  syntax: '<integer>';
-  initial-value: 0;
-  inherits: false;
-}
-
-
-.counter {
-  transition: --num 1s;
-  counter-reset: num var(--num);
-}
-
-.counter::after {
-  content: counter(num);
-}
-

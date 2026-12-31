@@ -12,7 +12,7 @@ const servlet_componente = require("./servlets/servlet_componente.js");
 const servlet_componente_blog = require("./servlets/servlet_componente_blog.js");
 const servlet_usuarios = require("./servlets/servlet_usuarios.js");
 const servlet_preinscripcion = require("./servlets/servlet_preinscripcion.js");
-const servlet_canciones_eu = require("./servlets/servlet_canciones_eu.js");
+const servlet_concurso_cancion = require("./servlets/servlet_concurso_cancion.js");
 const servlet_pagina_componente = require("./servlets/servlet_pagina_componente.js");
 const servlet_menu = require("./servlets/servlet_menu.js");
 const servlet_parametros = require("./servlets/servlet_parametros.js");
@@ -281,10 +281,31 @@ app.post(
 );
 
 /**
- * Canciones EU
+ * Concurso de la canción
  */
-app.get("/obtener_canciones", servlet_canciones_eu.obtener_canciones);
-app.get("/obtener_votaciones", servlet_canciones_eu.obtener_votaciones);
+app.get("/obtener_canciones", (req, res) => {
+  req.params.concurso = req.query.nid_concurso;
+  return servlet_concurso_cancion.obtenerCanciones(req, res);
+});
+app.get("/obtener_votaciones", (req, res) => {
+  req.params.pase = req.query.nid_pase;
+  return servlet_concurso_cancion.obtenerResultados(req, res);
+});
+app.get("/concursos", servlet_concurso_cancion.obtenerConcursos);
+app.post("/concursos", servlet_concurso_cancion.crearConcurso);
+app.get("/concursos/:concurso/pases", servlet_concurso_cancion.obtenerPases);
+app.post("/concursos/:concurso/pases", servlet_concurso_cancion.crearPase);
+app.get("/concursos/:concurso/canciones", servlet_concurso_cancion.obtenerCanciones);
+app.post("/concursos/:concurso/canciones", servlet_concurso_cancion.crearCancion);
+app.put("/concursos/:concurso/canciones/:cancion", servlet_concurso_cancion.asociarCancion);
+app.delete("/concursos/:concurso/canciones/:cancion", servlet_concurso_cancion.desasociarCancion);
+app.get("/catalogo_canciones", servlet_concurso_cancion.catalogoCanciones);
+app.delete("/canciones/:cancion", servlet_concurso_cancion.eliminarCancion);
+app.post("/pases/:pase/abrir", servlet_concurso_cancion.abrirPase);
+app.post("/pases/:pase/cerrar", servlet_concurso_cancion.cerrarPase);
+app.get("/pases/:pase/voto", servlet_concurso_cancion.comprobarVoto);
+app.post("/pases/:pase/votos", servlet_concurso_cancion.registrarVoto);
+app.get("/pases/:pase/resultados", servlet_concurso_cancion.obtenerResultados);
 
 https
   .createServer(

@@ -7,7 +7,8 @@ import { PaginaComponent } from './src/pagina/pagina.component';
 import { FormularioPreinscripcionComponent } from './src/formulario-preinscripcion/formulario-preinscripcion.component';
 import { ListadoPreinscripcionesComponent } from './src/listado-preinscripciones/listado-preinscripciones.component';
 import { ListadoPreinscripcionesCompletoComponent } from './src/listado-preinscripciones-completo/listado-preinscripciones-completo.component';
-import { ListaOrdenadaComponent } from './src/lista-ordenada/lista-ordenada.component';
+import { ConcursoCancionComponent } from './src/concurso-cancion/concurso-cancion.component';
+import { AdministracionConcursoComponent } from './src/concurso-cancion/administracion-concurso.component';
 import { FormularioEliminaUsuario } from './src/formulario-elimina-usuario/formulario-elimina-usuario';
 import { PatioButacasComponent } from './src/CAES/patio-butacas/patio-butacas.component';
 import { PlateaComponent } from './src/CAES/platea/platea.component';
@@ -44,8 +45,11 @@ const routes: Routes = [
   },
   {
     path: 'lista_ordenada',
-    component: ListaOrdenadaComponent,
+    redirectTo: 'concurso-cancion',
+    pathMatch: 'full',
   },
+  { path: 'concurso-cancion', component: ConcursoCancionComponent },
+  { path: 'concurso-cancion/administracion', component: AdministracionConcursoComponent },
   {
     path: 'solicitud_elimina_usuario',
     component: FormularioEliminaUsuario,
