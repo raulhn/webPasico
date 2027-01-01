@@ -33,7 +33,19 @@
         }
       </select>
     }
+  }
+  @if (!mostrado) {
+    <button
+      class="btn btn-primary"
+      type="button"
+      [disabled]="cargando"
+      (click)="seleccionarPase()"
+    >
+      Seleccionar
+    </button>
+  }
 
+  @if (paseSeleccionado && !mostrado) {
     @if (error) {
       <div class="alert alert-danger" role="alert">{{ error }}</div>
     }
@@ -58,20 +70,7 @@
         }
       </ol>
     }
-  }
 
-  @if (!mostrado) {
-    <button
-      class="btn btn-primary"
-      type="button"
-      [disabled]="cargando"
-      (click)="seleccionarPase()"
-    >
-      Seleccionar
-    </button>
-  }
-
-  @if (paseSeleccionado && !mostrado) {
     <button
       class="btn btn-primary"
       type="button"
