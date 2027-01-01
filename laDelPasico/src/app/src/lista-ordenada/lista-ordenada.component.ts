@@ -23,8 +23,6 @@ import {
   standalone: false,
 })
 export class ListaOrdenadaComponent implements OnChanges {
-  @Input() nidPase: number | null = null;
-  @Input() nidConcurso: number | null = null;
   @ViewChildren('fila') filas!: QueryList<ElementRef<HTMLElement>>;
   canciones: (Cancion & Partial<Resultado>)[] = [];
   mostrado = false;
@@ -40,7 +38,7 @@ export class ListaOrdenadaComponent implements OnChanges {
   constructor(
     private readonly servicio: ConcursoCancionService,
     private readonly cambios: ChangeDetectorRef,
-  ) {}
+  ) { }
 
   async ngOnChanges(): Promise<void> {
     const version = ++this.version;
@@ -48,10 +46,10 @@ export class ListaOrdenadaComponent implements OnChanges {
     this.mostrado = false;
     this.cargando = false;
     this.error = '';
-    if (!this.nidConcurso || !this.nidPase) return;
+    if (!this.concurso || !this.pase) return;
     try {
       const respuesta = await firstValueFrom(
-        this.servicio.canciones(this.nidConcurso),
+        this.servicio.canciones(this.concurso),
       );
       if (version === this.version) this.canciones = respuesta.canciones;
     } catch {
@@ -103,13 +101,13 @@ export class ListaOrdenadaComponent implements OnChanges {
   }
 
   async mostrarResultados(): Promise<void> {
-    if (!this.nidPase || this.cargando) return;
+    if (!this.pase || this.cargando) return;
     const version = this.version;
     this.cargando = true;
     this.error = '';
     try {
       const respuesta = await firstValueFrom(
-        this.servicio.resultados(this.nidPase),
+        this.servicio.resultados(this.pase),
       );
       if (version !== this.version) return;
       const posiciones = new Map(
