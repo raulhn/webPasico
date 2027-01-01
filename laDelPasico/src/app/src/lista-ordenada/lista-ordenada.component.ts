@@ -31,6 +31,7 @@ export class ListaOrdenadaComponent implements OnChanges, OnDestroy {
   error = '';
   private version = 0;
   private animacion: number | null = null;
+  private esperaOrdenacion: number | null = null;
 
   concursos: Concurso[] = [];
   pases: Pase[] = [];
@@ -146,7 +147,10 @@ export class ListaOrdenadaComponent implements OnChanges, OnDestroy {
             this.animacion = requestAnimationFrame(contar);
           } else {
             this.animacion = null;
-            this.ordenarResultados(resultados, true);
+            this.esperaOrdenacion = window.setTimeout(() => {
+              this.esperaOrdenacion = null;
+              if (version === this.version) this.ordenarResultados(resultados, true);
+            }, 2000);
           }
         };
         this.animacion = requestAnimationFrame(contar);
@@ -166,6 +170,8 @@ export class ListaOrdenadaComponent implements OnChanges, OnDestroy {
   private reiniciarAnimacion(): number {
     if (this.animacion !== null) cancelAnimationFrame(this.animacion);
     this.animacion = null;
+    if (this.esperaOrdenacion !== null) clearTimeout(this.esperaOrdenacion);
+    this.esperaOrdenacion = null;
     this.finalizado = false;
     this.cargando = false;
     this.filas?.forEach(({ nativeElement }) => {

@@ -72,11 +72,19 @@ describe('ListaOrdenadaComponent', () => {
     expect(component.canciones.map((c) => c.nid_cancion)).toEqual([1, 2, 3, 4]);
     expect(fixture.nativeElement.querySelectorAll('.badge').length).toBe(0);
 
+    jasmine.clock().install();
     cuadros.shift()!(3000);
     fixture.detectChanges();
+    expect(component.canciones.map((c) => c.nid_cancion)).toEqual([1, 2, 3, 4]);
+    expect(component.canciones.map((c) => c.puntos)).toEqual([10, 20, 20, 0]);
+    expect(component.finalizado).toBeFalse();
+    jasmine.clock().tick(1999);
+    expect(component.finalizado).toBeFalse();
+    jasmine.clock().tick(1);
     expect(component.canciones).toEqual(resultados);
     expect(fixture.nativeElement.querySelectorAll('.badge').length).toBe(2);
     expect(servicio.resultados).toHaveBeenCalledWith(5);
+    jasmine.clock().uninstall();
   });
 
   it('distribuye las posiciones por columnas y anima también el desplazamiento horizontal', async () => {
@@ -93,13 +101,31 @@ describe('ListaOrdenadaComponent', () => {
     await component.mostrarResultados();
     fixture.detectChanges();
     cuadros.shift()!(0);
+    jasmine.clock().install();
     cuadros.shift()!(3000);
+    jasmine.clock().tick(2000);
     const movida: HTMLElement = lista.querySelector('[data-cancion="1"]')!;
     if (window.innerWidth >= 768) {
       expect(movida.style.transform).not.toContain('translate(0px,');
     }
     cuadros.shift()!(3016);
     expect(movida.style.transform).toBe('');
+    jasmine.clock().uninstall();
+  });
+
+  it('cancela la espera de ordenación al cambiar de pase', async () => {
+    servicio.resultados.and.returnValue(of({ resultados }));
+    await component.mostrarResultados();
+    cuadros.shift()!(0);
+    jasmine.clock().install();
+    cuadros.shift()!(3000);
+    component.pase = 6;
+    await component.cambiarPase();
+    jasmine.clock().tick(2000);
+    expect(component.mostrado).toBeFalse();
+    expect(component.finalizado).toBeFalse();
+    expect(component.canciones).toEqual(canciones);
+    jasmine.clock().uninstall();
   });
 
   it('cancela el recuento al cambiar de pase y descarta resultados pendientes', async () => {
