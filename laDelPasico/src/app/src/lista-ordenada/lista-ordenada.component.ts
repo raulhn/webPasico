@@ -75,6 +75,7 @@ export class ListaOrdenadaComponent implements OnChanges {
     this.pases = [];
     this.canciones = [];
     this.error = '';
+    this.mostrado = false;
     if (!this.concurso) return;
     try {
       const [pases, canciones] = await Promise.all([
@@ -83,7 +84,6 @@ export class ListaOrdenadaComponent implements OnChanges {
       ]);
       if (version !== this.version) return;
       this.pases = pases.pases;
-      this.canciones = canciones.canciones;
     } catch {
       if (version === this.version)
         this.error = 'No se han podido cargar los pases y canciones.';
@@ -93,6 +93,13 @@ export class ListaOrdenadaComponent implements OnChanges {
 
   async cambiarPase(): Promise<void> {
     this.error = '';
+    if (!this.pase || !this.concurso) return;
+    const [canciones] = await Promise.all([
+      firstValueFrom(this.servicio.canciones(this.concurso)),
+    ]);
+
+    this.canciones = canciones.canciones;
+    this.mostrado = false;
   }
 
   async mostrarResultados(): Promise<void> {
