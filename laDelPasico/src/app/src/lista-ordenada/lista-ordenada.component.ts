@@ -1,12 +1,26 @@
-import { ChangeDetectorRef, Component, ElementRef, Input, OnChanges, QueryList, ViewChildren } from '@angular/core';
+import {
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  Input,
+  OnChanges,
+  QueryList,
+  ViewChildren,
+} from '@angular/core';
 import { firstValueFrom } from 'rxjs';
-import { Cancion, ConcursoCancionService, Resultado } from '../../servicios/concurso-cancion.service';
+import {
+  Cancion,
+  ConcursoCancionService,
+  Resultado,
+  Pase,
+  Concurso,
+} from '../../servicios/concurso-cancion.service';
 
 @Component({
   selector: 'app-lista-ordenada',
   templateUrl: './lista-ordenada.component.html',
   styleUrls: ['./lista-ordenada.component.css'],
-  standalone: false
+  standalone: false,
 })
 export class ListaOrdenadaComponent implements OnChanges {
   @Input() nidPase: number | null = null;
@@ -18,7 +32,15 @@ export class ListaOrdenadaComponent implements OnChanges {
   error = '';
   private version = 0;
 
-  constructor(private readonly servicio: ConcursoCancionService, private readonly cambios: ChangeDetectorRef) {}
+  concursos: Concurso[] = [];
+  pases: Pase[] = [];
+  concurso: number | null = null;
+  pase: number | null = null;
+
+  constructor(
+    private readonly servicio: ConcursoCancionService,
+    private readonly cambios: ChangeDetectorRef,
+  ) {}
 
   async ngOnChanges(): Promise<void> {
     const version = ++this.version;
@@ -28,11 +50,49 @@ export class ListaOrdenadaComponent implements OnChanges {
     this.error = '';
     if (!this.nidConcurso || !this.nidPase) return;
     try {
-      const respuesta = await firstValueFrom(this.servicio.canciones(this.nidConcurso));
+      const respuesta = await firstValueFrom(
+        this.servicio.canciones(this.nidConcurso),
+      );
       if (version === this.version) this.canciones = respuesta.canciones;
     } catch {
-      if (version === this.version) this.error = 'No se han podido cargar las canciones.';
+      if (version === this.version)
+        this.error = 'No se han podido cargar las canciones.';
     }
+  }
+
+  async ngOnInit(): Promise<void> {
+    try {
+      this.concursos = (
+        await firstValueFrom(this.servicio.concursos())
+      ).concursos;
+    } catch {
+      this.error = 'No se han podido cargar los concursos.';
+    }
+  }
+
+  async cambiarConcurso(): Promise<void> {
+    const version = ++this.version;
+    this.pases = [];
+    this.canciones = [];
+    this.error = '';
+    if (!this.concurso) return;
+    try {
+      const [pases, canciones] = await Promise.all([
+        firstValueFrom(this.servicio.pases(this.concurso)),
+        firstValueFrom(this.servicio.canciones(this.concurso)),
+      ]);
+      if (version !== this.version) return;
+      this.pases = pases.pases;
+      this.canciones = canciones.canciones;
+    } catch {
+      if (version === this.version)
+        this.error = 'No se han podido cargar los pases y canciones.';
+    } finally {
+    }
+  }
+
+  async cambiarPase(): Promise<void> {
+    this.error = '';
   }
 
   async mostrarResultados(): Promise<void> {
@@ -41,11 +101,16 @@ export class ListaOrdenadaComponent implements OnChanges {
     this.cargando = true;
     this.error = '';
     try {
-      const respuesta = await firstValueFrom(this.servicio.resultados(this.nidPase));
+      const respuesta = await firstValueFrom(
+        this.servicio.resultados(this.nidPase),
+      );
       if (version !== this.version) return;
-      const posiciones = new Map(this.filas.map((fila) => [
-        fila.nativeElement.dataset['cancion'], fila.nativeElement.getBoundingClientRect().top
-      ]));
+      const posiciones = new Map(
+        this.filas.map((fila) => [
+          fila.nativeElement.dataset['cancion'],
+          fila.nativeElement.getBoundingClientRect().top,
+        ]),
+      );
       this.canciones = respuesta.resultados;
       this.mostrado = true;
       this.cambios.detectChanges();
@@ -63,7 +128,8 @@ export class ListaOrdenadaComponent implements OnChanges {
         });
       });
     } catch {
-      if (version === this.version) this.error = 'No se han podido cargar los resultados.';
+      if (version === this.version)
+        this.error = 'No se han podido cargar los resultados.';
     } finally {
       if (version === this.version) this.cargando = false;
     }

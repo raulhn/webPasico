@@ -4,7 +4,12 @@
     <div class="alert alert-danger" role="alert">{{ error }}</div>
   }
   <label for="concurso-publico" class="form-label">Concurso</label>
-  <select id="concurso-publico" class="form-select mb-3" [(ngModel)]="concurso" (ngModelChange)="cambiarConcurso()">
+  <select
+    id="concurso-publico"
+    class="form-select mb-3"
+    [(ngModel)]="concurso"
+    (ngModelChange)="cambiarConcurso()"
+  >
     <option [ngValue]="null">Selecciona un concurso</option>
     @for (item of concursos; track item.nid_concurso) {
       <option [ngValue]="item.nid_concurso">{{ item.nombre }}</option>
@@ -13,10 +18,17 @@
 
   @if (concurso) {
     <label for="pase-publico" class="form-label">Pase</label>
-    <select id="pase-publico" class="form-select mb-3" [(ngModel)]="pase" (ngModelChange)="cambiarPase()">
+    <select
+      id="pase-publico"
+      class="form-select mb-3"
+      [(ngModel)]="pase"
+      (ngModelChange)="cambiarPase()"
+    >
       <option [ngValue]="null">Selecciona un pase</option>
       @for (item of pases; track item.nid_pase) {
-        <option [ngValue]="item.nid_pase">{{ item.nombre }} ({{ item.estado }})</option>
+        <option [ngValue]="item.nid_pase">
+          {{ item.nombre }} ({{ item.estado }})
+        </option>
       }
     </select>
   }
@@ -25,27 +37,50 @@
     @if (comprobando) {
       <p>Comprobando participación...</p>
     } @else if (yaVoto) {
-      <div class="alert alert-success">Gracias por participar. Ya existe un voto para este pase.</div>
+      <div class="alert alert-success">
+        Gracias por participar. Ya existe un voto para este pase.
+      </div>
     } @else if (pendiente && !error) {
-      <div class="alert alert-warning">Hay un voto pendiente de confirmación. Reintenta la misma papeleta.</div>
-      <button class="btn btn-primary" type="button" [disabled]="enviando" (click)="votar()">Reintentar voto</button>
-    } @else if (actual.estado === 'abierta' && !error) {
+      <div class="alert alert-warning">
+        Hay un voto pendiente de confirmación. Reintenta la misma papeleta.
+      </div>
+      <button
+        class="btn btn-primary"
+        type="button"
+        [disabled]="enviando"
+        (click)="votar()"
+      >
+        Reintentar voto
+      </button>
+    } @else if (actual.estado === "abierta" && !error) {
       <p>Selecciona tus tres canciones favoritas por orden de preferencia.</p>
       @for (preferencia of [0, 1, 2]; track preferencia) {
-        <label [for]="'preferencia-' + preferencia" class="form-label">Preferencia {{ preferencia + 1 }}</label>
-        <select [id]="'preferencia-' + preferencia" class="form-select mb-3" [(ngModel)]="seleccion[preferencia]">
+        <label [for]="'preferencia-' + preferencia" class="form-label"
+          >Preferencia {{ preferencia + 1 }}</label
+        >
+        <select
+          [id]="'preferencia-' + preferencia"
+          class="form-select mb-3"
+          [(ngModel)]="seleccion[preferencia]"
+        >
           <option [ngValue]="null">Selecciona una canción</option>
           @for (cancion of canciones; track cancion.nid_cancion) {
-            <option [ngValue]="cancion.nid_cancion">{{ cancion.titulo }}</option>
+            <option [ngValue]="cancion.nid_cancion">
+              {{ cancion.titulo }}
+            </option>
           }
         </select>
       }
-      <button class="btn btn-primary" type="button" [disabled]="enviando" (click)="votar()">Enviar voto</button>
-    } @else if (actual.estado === 'pendiente') {
+      <button
+        class="btn btn-primary"
+        type="button"
+        [disabled]="enviando"
+        (click)="votar()"
+      >
+        Enviar voto
+      </button>
+    } @else if (actual.estado === "pendiente") {
       <p>La votación todavía no está abierta.</p>
-    }
-    @if (actual.estado === 'cerrada') {
-      <app-lista-ordenada [nidPase]="actual.nid_pase" [nidConcurso]="actual.nid_concurso"></app-lista-ordenada>
     }
   }
 </div>

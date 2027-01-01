@@ -1,5 +1,35 @@
 <section class="ranking mt-4">
   <h2>Resultados</h2>
+  <label for="concurso-publico" class="form-label">Concurso</label>
+  <select
+    id="concurso-publico"
+    class="form-select mb-3"
+    [(ngModel)]="concurso"
+    (ngModelChange)="cambiarConcurso()"
+  >
+    <option [ngValue]="null">Selecciona un concurso</option>
+    @for (item of concursos; track item.nid_concurso) {
+      <option [ngValue]="item.nid_concurso">{{ item.nombre }}</option>
+    }
+  </select>
+
+  @if (concurso) {
+    <label for="pase-publico" class="form-label">Pase</label>
+    <select
+      id="pase-publico"
+      class="form-select mb-3"
+      [(ngModel)]="pase"
+      (ngModelChange)="cambiarPase()"
+    >
+      <option [ngValue]="null">Selecciona un pase</option>
+      @for (item of pases; track item.nid_pase) {
+        <option [ngValue]="item.nid_pase">
+          {{ item.nombre }} ({{ item.estado }})
+        </option>
+      }
+    </select>
+  }
+
   @if (error) {
     <div class="alert alert-danger" role="alert">{{ error }}</div>
   }
@@ -8,7 +38,11 @@
   } @else {
     <ol class="list-unstyled">
       @for (cancion of canciones; track cancion.nid_cancion) {
-        <li #fila class="ranking-fila card mb-2 p-3" [attr.data-cancion]="cancion.nid_cancion">
+        <li
+          #fila
+          class="ranking-fila card mb-2 p-3"
+          [attr.data-cancion]="cancion.nid_cancion"
+        >
           <span>{{ cancion.titulo }}</span>
           @if (mostrado) {
             <strong>{{ cancion.puntos }} puntos</strong>
@@ -20,7 +54,15 @@
       }
     </ol>
   }
+
   @if (!mostrado) {
-    <button class="btn btn-primary" type="button" [disabled]="cargando" (click)="mostrarResultados()">Mostrar ranking</button>
+    <button
+      class="btn btn-primary"
+      type="button"
+      [disabled]="cargando"
+      (click)="mostrarResultados()"
+    >
+      Mostrar ranking
+    </button>
   }
 </section>

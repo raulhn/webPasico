@@ -17,6 +17,7 @@ import { ReservasComponent } from './src/reservas/reservas.component';
 import { ConsultaReservaComponent } from './src/consulta-reserva/consulta-reserva.component';
 import { CursosComponent } from './src/cursos/cursos.component';
 import { FormularioInscripcionCursoComponent } from './src/cursos/formulario-inscripcion-curso.component';
+import { ListaOrdenadaComponent } from './src/lista-ordenada/lista-ordenada.component';
 
 const routes: Routes = [
   {
@@ -48,8 +49,15 @@ const routes: Routes = [
     redirectTo: 'concurso-cancion',
     pathMatch: 'full',
   },
+  {
+    path: 'ranking',
+    component: ListaOrdenadaComponent,
+  },
   { path: 'concurso-cancion', component: ConcursoCancionComponent },
-  { path: 'concurso-cancion/administracion', component: AdministracionConcursoComponent },
+  {
+    path: 'concurso-cancion/administracion',
+    component: AdministracionConcursoComponent,
+  },
   {
     path: 'solicitud_elimina_usuario',
     component: FormularioEliminaUsuario,
