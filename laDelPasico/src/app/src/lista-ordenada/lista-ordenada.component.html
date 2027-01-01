@@ -34,7 +34,7 @@
       </select>
     }
   }
-  @if (!mostrado) {
+  @if (!mostrado && !paseSeleccionado) {
     <button
       class="btn btn-primary"
       type="button"
@@ -46,6 +46,17 @@
   }
 
   @if (paseSeleccionado && !mostrado) {
+    <button
+      class="btn btn-primary"
+      type="button"
+      [disabled]="cargando"
+      (click)="mostrarResultados()"
+    >
+      Mostrar ranking
+    </button>
+  }
+
+  @if (mostrado) {
     @if (error) {
       <div class="alert alert-danger" role="alert">{{ error }}</div>
     }
@@ -70,14 +81,5 @@
         }
       </ol>
     }
-
-    <button
-      class="btn btn-primary"
-      type="button"
-      [disabled]="cargando"
-      (click)="mostrarResultados()"
-    >
-      Mostrar ranking
-    </button>
   }
 </section>
