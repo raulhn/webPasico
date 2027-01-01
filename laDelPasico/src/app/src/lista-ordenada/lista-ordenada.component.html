@@ -36,7 +36,7 @@
   @if (mostrado && canciones.length === 0) {
     <p>No hay resultados disponibles para este pase.</p>
   } @else {
-    <ol class="list-unstyled">
+    <ol class="ranking-lista list-unstyled" [style.--filas]="filasPorColumna">
       @for (cancion of canciones; track cancion.nid_cancion) {
         <li
           #fila
@@ -46,7 +46,7 @@
           <span>{{ cancion.titulo }}</span>
           @if (mostrado) {
             <strong>{{ cancion.puntos }} puntos</strong>
-            @if (cancion.ganadora) {
+            @if (finalizado && cancion.ganadora) {
               <span class="badge text-bg-success">Ganadora</span>
             }
           }
