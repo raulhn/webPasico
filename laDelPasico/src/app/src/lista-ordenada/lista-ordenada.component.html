@@ -1,61 +1,77 @@
 <section class="ranking mt-4">
   <h2>Resultados</h2>
-  <label for="concurso-publico" class="form-label">Concurso</label>
-  <select
-    id="concurso-publico"
-    class="form-select mb-3"
-    [(ngModel)]="concurso"
-    (ngModelChange)="cambiarConcurso()"
-  >
-    <option [ngValue]="null">Selecciona un concurso</option>
-    @for (item of concursos; track item.nid_concurso) {
-      <option [ngValue]="item.nid_concurso">{{ item.nombre }}</option>
-    }
-  </select>
 
-  @if (concurso) {
-    <label for="pase-publico" class="form-label">Pase</label>
+  @if (!paseSeleccionado) {
+    <p>Selecciona un concurso y un pase para ver los resultados.</p>
+
+    <label for="concurso-publico" class="form-label">Concurso</label>
     <select
-      id="pase-publico"
+      id="concurso-publico"
       class="form-select mb-3"
-      [(ngModel)]="pase"
-      (ngModelChange)="cambiarPase()"
+      [(ngModel)]="concurso"
+      (ngModelChange)="cambiarConcurso()"
     >
-      <option [ngValue]="null">Selecciona un pase</option>
-      @for (item of pases; track item.nid_pase) {
-        <option [ngValue]="item.nid_pase">
-          {{ item.nombre }} ({{ item.estado }})
-        </option>
+      <option [ngValue]="null">Selecciona un concurso</option>
+      @for (item of concursos; track item.nid_concurso) {
+        <option [ngValue]="item.nid_concurso">{{ item.nombre }}</option>
       }
     </select>
-  }
 
-  @if (error) {
-    <div class="alert alert-danger" role="alert">{{ error }}</div>
-  }
-  @if (mostrado && canciones.length === 0) {
-    <p>No hay resultados disponibles para este pase.</p>
-  } @else {
-    <ol class="ranking-lista list-unstyled" [style.--filas]="filasPorColumna">
-      @for (cancion of canciones; track cancion.nid_cancion) {
-        <li
-          #fila
-          class="ranking-fila card mb-2 p-3"
-          [attr.data-cancion]="cancion.nid_cancion"
-        >
-          <span>{{ cancion.titulo }}</span>
-          @if (mostrado) {
-            <strong>{{ cancion.puntos }} puntos</strong>
-            @if (finalizado && cancion.ganadora) {
-              <span class="badge text-bg-success">Ganadora</span>
+    @if (concurso) {
+      <label for="pase-publico" class="form-label">Pase</label>
+      <select
+        id="pase-publico"
+        class="form-select mb-3"
+        [(ngModel)]="pase"
+        (ngModelChange)="cambiarPase()"
+      >
+        <option [ngValue]="null">Selecciona un pase</option>
+        @for (item of pases; track item.nid_pase) {
+          <option [ngValue]="item.nid_pase">
+            {{ item.nombre }} ({{ item.estado }})
+          </option>
+        }
+      </select>
+    }
+
+    @if (error) {
+      <div class="alert alert-danger" role="alert">{{ error }}</div>
+    }
+    @if (mostrado && canciones.length === 0) {
+      <p>No hay resultados disponibles para este pase.</p>
+    } @else {
+      <ol class="ranking-lista list-unstyled" [style.--filas]="filasPorColumna">
+        @for (cancion of canciones; track cancion.nid_cancion) {
+          <li
+            #fila
+            class="ranking-fila card mb-2 p-3"
+            [attr.data-cancion]="cancion.nid_cancion"
+          >
+            <span>{{ cancion.titulo }}</span>
+            @if (mostrado) {
+              <strong>{{ cancion.puntos }} puntos</strong>
+              @if (finalizado && cancion.ganadora) {
+                <span class="badge text-bg-success">Ganadora</span>
+              }
             }
-          }
-        </li>
-      }
-    </ol>
+          </li>
+        }
+      </ol>
+    }
   }
 
   @if (!mostrado) {
+    <button
+      class="btn btn-primary"
+      type="button"
+      [disabled]="cargando"
+      (click)="seleccionarPase()"
+    >
+      Seleccionar
+    </button>
+  }
+
+  @if (paseSeleccionado && !mostrado) {
     <button
       class="btn btn-primary"
       type="button"

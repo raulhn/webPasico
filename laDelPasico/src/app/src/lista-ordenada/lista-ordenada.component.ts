@@ -7,6 +7,8 @@ import {
   QueryList,
   ViewChildren,
 } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+
 import { firstValueFrom } from 'rxjs';
 import {
   Cancion,
@@ -38,6 +40,8 @@ export class ListaOrdenadaComponent implements OnChanges, OnDestroy {
   concurso: number | null = null;
   pase: number | null = null;
 
+  paseSeleccionado = false;
+
   get filasPorColumna(): number {
     return Math.ceil(this.canciones.length / 2);
   }
@@ -45,7 +49,13 @@ export class ListaOrdenadaComponent implements OnChanges, OnDestroy {
   constructor(
     private readonly servicio: ConcursoCancionService,
     private readonly cambios: ChangeDetectorRef,
-  ) { }
+    private readonly rutaActiva: ActivatedRoute,
+  ) {
+    this.concurso =
+      Number(this.rutaActiva.snapshot.queryParamMap.get('concurso')) || null;
+    this.pase =
+      Number(this.rutaActiva.snapshot.queryParamMap.get('pase')) || null;
+  }
 
   async ngOnChanges(): Promise<void> {
     const version = this.reiniciarAnimacion();
@@ -101,7 +111,9 @@ export class ListaOrdenadaComponent implements OnChanges, OnDestroy {
     if (!this.pase || !this.concurso) return;
     this.cargando = true;
     try {
-      const canciones = await firstValueFrom(this.servicio.canciones(this.concurso));
+      const canciones = await firstValueFrom(
+        this.servicio.canciones(this.concurso),
+      );
       if (version === this.version) this.canciones = canciones.canciones;
     } catch {
       if (version === this.version)
@@ -122,15 +134,29 @@ export class ListaOrdenadaComponent implements OnChanges, OnDestroy {
       );
       if (version !== this.version) return;
       const resultados = respuesta.resultados;
-      const porId = new Map(resultados.map((resultado) => [resultado.nid_cancion, resultado]));
+      const porId = new Map(
+        resultados.map((resultado) => [resultado.nid_cancion, resultado]),
+      );
       const ordenInicial = this.canciones
         .map((cancion) => porId.get(cancion.nid_cancion))
         .filter((resultado): resultado is Resultado => resultado !== undefined);
-      const idsIniciales = new Set(ordenInicial.map((resultado) => resultado.nid_cancion));
-      ordenInicial.push(...resultados.filter((resultado) => !idsIniciales.has(resultado.nid_cancion)));
-      this.canciones = ordenInicial.map((resultado) => ({ ...resultado, puntos: 0 }));
+      const idsIniciales = new Set(
+        ordenInicial.map((resultado) => resultado.nid_cancion),
+      );
+      ordenInicial.push(
+        ...resultados.filter(
+          (resultado) => !idsIniciales.has(resultado.nid_cancion),
+        ),
+      );
+      this.canciones = ordenInicial.map((resultado) => ({
+        ...resultado,
+        puntos: 0,
+      }));
       this.mostrado = true;
-      if (!resultados.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      if (
+        !resultados.length ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      ) {
         this.ordenarResultados(resultados, false);
       } else {
         let inicio: number | null = null;
@@ -149,7 +175,8 @@ export class ListaOrdenadaComponent implements OnChanges, OnDestroy {
             this.animacion = null;
             this.esperaOrdenacion = window.setTimeout(() => {
               this.esperaOrdenacion = null;
-              if (version === this.version) this.ordenarResultados(resultados, true);
+              if (version === this.version)
+                this.ordenarResultados(resultados, true);
             }, 2000);
           }
         };
@@ -179,6 +206,10 @@ export class ListaOrdenadaComponent implements OnChanges, OnDestroy {
       nativeElement.style.transform = '';
     });
     return ++this.version;
+  }
+
+  seleccionarPase() {
+    this.paseSeleccionado = true;
   }
 
   private ordenarResultados(resultados: Resultado[], animar: boolean): void {
